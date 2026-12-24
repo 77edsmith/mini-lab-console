@@ -1,0 +1,20 @@
+partdown 2
+part "Button cap" {
+  material "PETG"
+  color "#8a6fd0"
+  made by print(walls: 3, infill: 30)
+  or bought
+  param size: length = 11.8 in 10..12 "Width"
+  param height: length = 9.6 in 8..12 "Height"
+  sketch plan on xy { outline = rect(size, size, corner: 2.2) }
+  body = extrude(plan, height)
+  soft = chamfer(edges(body.top, body.sides), 0.8)
+  // A rim under the deck keeps the cap from falling out
+  sketch rim_plan on xy { rim = rect(size + 2.6, size + 2.6, corner: 2.6) }
+  rim = extrude(rim_plan, 1.4)
+  // Sits over the switch
+  sketch socket_plan on rim.bottom { socket = rect(4.2, 4.2) }
+  socket = cut(socket_plan, depth: 2.9)
+  frame print_bed = place(rim.bottom, at: [5, 5])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

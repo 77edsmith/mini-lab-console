@@ -1,0 +1,10 @@
+partdown 2
+part "Headphone jack nut" {
+  material "360 brass"
+  color "#c3c7cd"
+  bought
+  designation ""
+  sketch plan on xy { nut = circle(d: 8) - circle(d: 5.95) }
+  nut = extrude(plan, 1.8)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

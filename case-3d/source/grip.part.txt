@@ -1,0 +1,32 @@
+partdown 2
+part "Card grip" {
+  material "PETG"
+  color "#f2b233"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  or made by machine then thread then coat, material "6061-T6"
+
+  param width: length = 104 in 84..134 "Width"
+  param slot_w: length = 1.9 in 1.7..2.2 "Slot for the card"
+
+  // A comfortable bar to pull the card by
+  sketch plan on yz { outline = path([-4.5, -8], line([4.5, -8]), line([5, 3]), arc([-5, 3], through: [0, 7])) }
+  bar = extrude(plan, width, both: true)
+  ends = chamfer(edges(bar.start + bar.end, bar.sides), 1.2)
+  // The card's top edge sits in here
+  sketch slot_plan on yz { slot = rect(slot_w, 8.2, center: [0, -4.1]) }
+  slot = cut(slot_plan)
+  // In aluminum, tap the back holes M2.5 and line the slot with insulating tape
+  // Screws pass the front and bite into the back
+  sketch screw_plan on xz(6) { holes = repeat(circle(d: 2.8), at: [[-41, -4], [41, -4]]) }
+  screw_holes = cut(screw_plan, depth: 6)
+  sketch pilot_plan on xz(0) { holes = repeat(circle(d: 2.1), at: [[-41, -4], [41, -4]]) }
+  pilots = cut(pilot_plan, depth: 3.3)
+  sketch head_plan on xz(6) { heads = repeat(circle(d: 5), at: [[-41, -4], [41, -4]]) }
+  heads = cut(head_plan, depth: 3.2)
+
+  frame print_bed = place(bar.side(seg[0]), at: [0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_l = place(origin: [-41, -2.8, -4], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_r = place(origin: [41, -2.8, -4], z: [0, -1, 0], x: [1, 0, 0])
+}

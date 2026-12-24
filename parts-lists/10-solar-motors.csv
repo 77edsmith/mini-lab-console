@@ -1,0 +1,19 @@
+Qty,Part,Type,Labels
+1,100 ohm,"Resistor, 1/4 W",R1
+2,10k,"Resistor, 1/4 W",R2 R4
+1,1k,"Resistor, 1/4 W",R3
+1,1 ohm,"Resistor, 1/4 W",R5
+3,1N4148,Diode,D1 D2 D4
+2,1N5819,Diode,D3 D5
+1,NE555P,"Chip, 8-pin DIP + socket",U1
+1,100nF,"Ceramic capacitor, 5 mm lead spacing",C2
+2,10nF,"Ceramic capacitor, 5 mm lead spacing",C3 C4
+1,2N3906,TO-92 part,Q2
+1,Pin header,Pin header 1x2,JI2
+8,Test loop,"Test loop, Keystone 5005 or similar",S1 S2 S3 S4 S5 S6 GND +5V
+1,47uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C1
+1,100uF 16V,"Electrolytic capacitor, up to 8 mm wide",C5
+1,IRLZ44N,,Q1
+3,Screw terminal,"Screw terminal, 2-way 5.08 mm",J1 J3 J4
+1,"5 V relay, SRD-05VDC-SL-C",,K1
+1,Screw terminal,"Screw terminal, 3-way 5.08 mm",J2

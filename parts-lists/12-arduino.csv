@@ -1,0 +1,12 @@
+Qty,Part,Type,Labels
+8,470 ohm,"Resistor, 1/4 W",R1 R2 R3 R4 R5 R6 R7 R8
+2,1k,"Resistor, 1/4 W",R9 R10
+1,220 ohm,"Resistor, 1/4 W",R11
+1,Wire link (0 ohm),"Resistor, 1/4 W",R12
+1,100nF,"Ceramic capacitor, 5 mm lead spacing",C2
+2,Pin header,Pin header 1x2,JI2 JP1
+1,Pin header,Pin header 1x4,JP2
+10,Test loop,"Test loop, Keystone 5005 or similar",S1 S2 S3 S4 S5 S6 S7 S8 GND +5V
+1,47uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C1
+1,10uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C3
+1,Arduino Nano (in sockets),,A1

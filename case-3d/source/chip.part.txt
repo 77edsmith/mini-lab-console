@@ -1,0 +1,21 @@
+partdown 2
+part "Chip" {
+  material "Epoxy" (density: 0.0018 g/mm3)
+  color "#2b2a30"
+  bought
+  param pins: count = 16 in 8..28 "Pins"
+  param pitch: length = 2.54 in 1.27..2.54 "Pin pitch"
+  param body_w: length = 6.4 in 4..15 "Body width"
+  param body_h: length = 3.6 in 1.5..4 "Height"
+  designation "{pins}-pin chip with socket"
+  let half = pins / 2
+  let span = (half - 1) * pitch
+  sketch leg_plan on xy { legs = repeat(rect(pitch * 0.4, body_w + 1.6), at: row(from: [-span / 2, 0], to: [span / 2, 0], count: half)) }
+  legs = extrude(leg_plan, body_h * 0.55)
+  color legs "#c9ccd2"
+  sketch plan on xy(0.4) { body = rect(span + pitch, body_w) }
+  body = extrude(plan, body_h - 0.4)
+  sketch notch_plan on body.top { notch = circle(d: 2, center: [-span / 2 - pitch / 2, 0]) }
+  notch = cut(notch_plan, depth: 0.6)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

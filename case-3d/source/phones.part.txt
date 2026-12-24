@@ -1,0 +1,21 @@
+partdown 2
+part "Headphone jack" {
+  // rough: generic panel jack; check the hole and body against the one bought
+  material "ABS"
+  color "#2b2a30"
+  bought
+  designation "3.5 mm stereo panel jack with a switched contact, 6 mm thread, with nut"
+
+  // Origin is on the inside of the wall, z points out
+  sketch body_plan on xy { body = rect(9, 11, corner: 0.8) }
+  body = extrude(body_plan, 11, down: true)
+  sketch neck_plan on xy { neck = circle(d: 5.9) }
+  neck = extrude(neck_plan, 5)
+  color neck "#c3c7cd"
+  bore = hole(neck.top, at: [0, 0], d: 3.6, depth: 14)
+  sketch tail_plan on xy(-11) { tails = repeat(rect(1.6, 0.4), at: [[-2.8, 0], [0, 3], [2.8, 0]]) }
+  tails = extrude(tail_plan, 4, down: true)
+  color tails "#d8b45a"
+  frame wall = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seat = place(origin: [0, 0, 2.5], z: [0, 0, 1], x: [1, 0, 0])
+}

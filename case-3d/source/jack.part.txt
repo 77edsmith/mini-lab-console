@@ -1,0 +1,15 @@
+partdown 2
+part "Sensor jack" {
+  // rough: generic 3.5 mm board jack
+  material "ABS"
+  color "#3d3a45"
+  bought
+  designation "3.5 mm stereo jack, board mount, side entry"
+  sketch plan on xy { body = rect(12, 7, center: [-6, 0]) }
+  body = extrude(plan, 5)
+  sketch nose_plan on yz { nose = circle(d: 5, center: [0, 2.5]) }
+  nose = extrude(nose_plan, 4)
+  bore = hole(nose.end, at: [0, 2.5], d: 3.6, depth: 13)
+  color nose "#d8b45a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

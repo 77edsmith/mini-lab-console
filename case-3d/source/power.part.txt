@@ -1,0 +1,17 @@
+partdown 2
+part "Power button" {
+  // rough: body and plunger outlines are simplified; the 17.5 mm height is the catalog's H1 size
+  material "ABS"
+  color "#e5533d"
+  bought
+  designation "Push-push switch, C&K PVA2 EE H1, 17.5 mm high"
+  param height: length = 17.5 in 13..18 "Height above the board"
+  sketch plan on xy { body = rect(9.2, 10, corner: 0.4) }
+  body = extrude(plan, 9)
+  sketch neck_plan on xy(8.5) { neck = rect(4, 4) }
+  neck = extrude(neck_plan, 3)
+  sketch cap_plan on xy(11) { cap = rect(6, 6, corner: 0.8) }
+  cap = extrude(cap_plan, height - 11)
+  soft = chamfer(edges(cap.top, cap.sides), 0.6)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

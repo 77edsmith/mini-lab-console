@@ -1,0 +1,20 @@
+partdown 2
+part "Screw" {
+  material "304 stainless"
+  color "#b9bcc2"
+  bought
+
+  param d: length = 3 in 2..4 "Thread"
+  param length: length = 12 in 4..40 "Length"
+  param head_d: length = 5.5 in 3..8 "Head diameter"
+  param head_h: length = 3 in 1..4 "Head height"
+  designation "Socket or pan head screw M{d} x {length}"
+
+  sketch head_plan on xy { head = circle(d: head_d) }
+  head = extrude(head_plan, head_h)
+  sketch shank_plan on xy { shank = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch drive_plan on head.top { drive = ngon(6, across: d * 0.8) }
+  drive = cut(drive_plan, depth: head_h * 0.5)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

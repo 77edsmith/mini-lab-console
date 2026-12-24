@@ -1,0 +1,872 @@
+{
+ "title": "Build it",
+ "about": "Print the case, solder the boards, fit it together",
+ "show": "build",
+ "format": "3.156",
+ "inputs": [
+  "18 mm <= knob_a.d <= 24 mm",
+  "cover.material = PETG or ABS or PLA",
+  "tray.material = PETG or ABS or PLA"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "shell.part",
+    "tray.part",
+    "guide.part",
+    "grip.part",
+    "knob.part",
+    "button.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}. One color works too.",
+   "inputs": [
+    "material = PETG or ABS or PLA"
+   ]
+  },
+  {
+   "name": "Small parts for the boards",
+   "note": "Resistors, capacitors, chip sockets, the 5 V to +9 V and -9 V supply module and the current sensor module.\nThe parts lists that come with the board files give every value."
+  },
+  {
+   "name": "Electronics solder",
+   "note": "0.8 mm rosin core. Lead-free if you prefer."
+  },
+  {
+   "name": "Hookup wire, 0.25 mm\u00b2 (24 AWG)",
+   "note": "50 cm of red and 50 cm of black, for the speaker and headphone jack."
+  },
+  {
+   "name": "Hot glue stick",
+   "count": 1
+  },
+  {
+   "name": "5 V USB supply and USB-C data cable",
+   "note": "Certified supply, 1 A or more, with its own overload protection.\nThe cable must carry data if you want readings on a computer.",
+   "count": 1
+  },
+  {
+   "name": "Thin coax cable, RG174",
+   "note": "30 cm, to join the scope sockets to the board."
+  },
+  {
+   "name": "BNC cable, male to male",
+   "note": "One for each scope channel you'll use.",
+   "count": 2
+  },
+  {
+   "name": "Aluminum knobs, 20 mm wide, 14 mm high (optional)",
+   "note": "Ready-made, in place of the printed knobs. They need a 6 mm round shaft hole and a set screw.\nTayda KNA2014 is one, in several colors.",
+   "count": 4
+  }
+ ],
+ "tools": [
+  "3D printer",
+  "Soldering iron with a fine tip and an insert tip",
+  "Multimeter",
+  "Flush cutters",
+  "Safety glasses",
+  "Hot glue gun",
+  "Hex keys or screwdrivers to suit your M3 and M2.5 screws",
+  "Adjustable wrench"
+ ],
+ "before": [
+  {
+   "title": "Buy one of each part and measure",
+   "note": "The screen, connector, jacks, switches and controls are typical sizes here.\nMeasure yours before you order boards or print the cover."
+  },
+  {
+   "title": "Have the circuits checked",
+   "note": "The schematics and board layouts are drawn, but nobody has built one yet.\nAsk someone who knows electronics to look them over.\nOrder the main board and one card first, and test those before you buy the rest.",
+   "do": {
+    "tool": "laptop"
+   }
+  },
+  {
+   "title": "Choose printed or aluminum parts",
+   "note": "These steps show the printed case.\nAn aluminum case needs insulating film wherever a board, solder joint or wire could touch it, and a headphone jack with a plastic thread.\nMetal on both halves is likely to weaken Bluetooth. Keep one half printed if you need it.\nFor ready-made aluminum knobs, check that each control's shaft is round or knurled, 6 mm across, and at least 9 mm above the cover."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "shell.part",
+    "tray.part",
+    "guide.part",
+    "grip.part",
+    "knob.part",
+    "button.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the case parts, knobs and buttons",
+     "note": "Cover: control side down.\nTray: sloped underside down.\nThe two case halves need a bed of at least 230 x 160 mm.\nTry a knob on a control first. It should push on firmly by hand.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "board.part"
+   ],
+   "inputs": [
+    "method = PCB fabrication"
+   ],
+   "steps": [
+    {
+     "title": "Order the main board",
+     "note": "Send the maker the console's order file.\nChoose four layers, FR4, {board.thick as length} thick.\nThe size should read {board.width as length} \u00d7 {board.depth as length}.",
+     "do": {
+      "tool": "laptop",
+      "does": "PCB fabrication",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "card.part"
+   ],
+   "inputs": [
+    "method = PCB fabrication"
+   ],
+   "steps": [
+    {
+     "title": "Order the project card",
+     "note": "Send the maker that card's order file.\nChoose two layers, FR4, {card.thick as length} thick.\nAsk for gold-plated edge fingers and a beveled edge.\nKeep the key slot in the tongue.",
+     "do": {
+      "tool": "laptop",
+      "does": "PCB fabrication",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Melt the inserts into the cover",
+   "note": "Lay the cover control side down.\nHeat each insert with the iron and ease it in until it's flush.\nLet it cool before you move it.",
+   "moves": [
+    {
+     "on": "cover",
+     "up": "-z"
+    },
+    {
+     "add": "inserts",
+     "on": "cover",
+     "from": [
+      0,
+      0.1322,
+      -0.9912
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Screw the card guide to the cover",
+   "note": "Hold the guide on the outside, over the long slot.\nDrive both M2.5 screws from inside. They cut their own thread, so stop when snug.",
+   "moves": [
+    {
+     "add": "card_guide",
+     "on": "cover",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    },
+    {
+     "add": "guide_screws",
+     "on": "card_guide",
+     "from": [
+      0,
+      0.1322,
+      -0.9912
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Glue the speaker behind the grille",
+   "note": "Cone toward the holes.\nPut three dabs of hot glue on the rim, and none on the cone.",
+   "moves": [
+    {
+     "add": "speaker",
+     "on": "cover",
+     "from": [
+      0,
+      0.1322,
+      -0.9912
+     ]
+    }
+   ],
+   "do": {
+    "tool": "glue_gun",
+    "on": "joints"
+   }
+  },
+  {
+   "title": "Solder the small parts underneath",
+   "note": "Work in fresh air and wear glasses when you snip legs.\nSolder the HDMI socket on top before anything else, while the board lies flat. Its pads are only 0.5 mm apart, so use flux and clear bridges with solder wick.\nMost small parts go on the underside. Put each on the side where its label is printed.\nResistors first, then chip sockets, capacitors and modules.\nLeave the chips and the current sensor module out for now.",
+   "moves": [
+    {
+     "add": [
+      "board_chips",
+      "buffer_chip"
+     ],
+     "on": "main_board",
+     "from": [
+      0,
+      0.1322,
+      -0.9912
+     ],
+     "up": "-z"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "board_chips",
+     "buffer_chip"
+    ],
+    "on": "main_board",
+    "trim": true
+   }
+  },
+  {
+   "title": "Solder the USB-C socket and the Pico 2 W",
+   "note": "USB-C socket first. Its pins go through the board.\nLay the Pico with its own USB end at the back edge. Solder one corner, check that it's straight, then do the rest.\nFrom below, fill the two small holes under its USB end. They carry the USB-C data.\nCover its metal can with insulating tape, since the speaker sits close above.",
+   "moves": [
+    {
+     "add": "pico",
+     "on": "main_board",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "up": "+z"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "pico"
+    ],
+    "on": "main_board"
+   }
+  },
+  {
+   "title": "Solder the jacks, switches and controls",
+   "note": "Push each one flat to the board.\nSolder one leg, check that it's straight, then do the rest.",
+   "moves": [
+    {
+     "add": [
+      "jacks",
+      "switches",
+      "power_button",
+      "pots"
+     ],
+     "on": "main_board",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    }
+   ],
+   "solder": {
+    "parts": [
+     "jacks",
+     "switches",
+     "power_button",
+     "pots"
+    ],
+    "on": "main_board",
+    "trim": true
+   }
+  },
+  {
+   "title": "Solder the card connector upright",
+   "note": "Its key sits toward the left.\nSolder the two end pins, check that it's square, then do the rest.",
+   "moves": [
+    {
+     "add": "connector",
+     "on": "main_board",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    }
+   ],
+   "solder": {
+    "parts": [
+     "connector"
+    ],
+    "on": "main_board",
+    "trim": true
+   }
+  },
+  {
+   "title": "Solder the test sockets and pin header",
+   "note": "Yellow for signals. Match the others to the labels on the cover.\nThe header goes in with its short pins down.\nTry the cover on to line them up before you solder.",
+   "moves": [
+    {
+     "add": [
+      "signal_sockets",
+      "ground_sockets",
+      "supply_sockets",
+      "current_sockets",
+      "probe_header"
+     ],
+     "on": "main_board",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    }
+   ],
+   "solder": {
+    "parts": [
+     "signal_sockets",
+     "ground_sockets",
+     "supply_sockets",
+     "current_sockets",
+     "probe_header"
+    ],
+    "on": "main_board",
+    "trim": true
+   }
+  },
+  {
+   "title": "Set the LEDs to height",
+   "note": "The long leg is +.\nWith the cover on, push each LED up into its hole.\nSolder one leg, lift the cover off, then do the other and trim both.",
+   "moves": [
+    {
+     "add": "leds",
+     "on": "main_board",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    }
+   ],
+   "solder": {
+    "parts": [
+     "leds"
+    ],
+    "on": "main_board",
+    "trim": true
+   }
+  },
+  {
+   "title": "Check the supplies before fitting chips",
+   "note": "Unplugged: check that no supply socket is shorted to GND.\nPlug a cable into USB-C and press the power button: check +5 and -9 at their sockets.\n+9 reads nothing yet. Unplug, fit the current sensor module and the current link, then check +9 too.\nThe two 9 V supplies can read up to about 11 V with nothing plugged in.\nIf anything is wrong or warm, unplug it and find the fault."
+  },
+  {
+   "title": "Fit the chips and the screen",
+   "note": "Unplug USB first.\nMatch each chip's notch to its socket, on the underside.\nPush the screen's pins fully home. Its two spacers should rest on the board.",
+   "moves": [
+    {
+     "add": "screen",
+     "on": "main_board",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Bolt the scope sockets into the tray",
+   "note": "Push each one in from outside.\nTighten its nut from inside, with its lock washer if it has one.",
+   "moves": [
+    {
+     "add": "scope_sockets",
+     "on": "tray",
+     "from": [
+      0,
+      0.9912,
+      0.1322
+     ],
+     "up": "+z"
+    },
+    {
+     "add": "scope_nuts",
+     "on": "scope_sockets",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "screw",
+     "with": "wrench",
+     "slide": [
+      0,
+      -14.9,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the headphone jack",
+   "note": "Push it through from inside the tray.\nScrew its ring nut on from outside, just snug.",
+   "moves": [
+    {
+     "add": "phones",
+     "on": "tray",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "slide": [
+      0,
+      -19.8,
+      -2.65
+     ]
+    },
+    {
+     "add": "phones_nut",
+     "on": "phones",
+     "from": [
+      0,
+      0.9912,
+      0.1322
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Wire the scope sockets to the board",
+   "note": "Use about 15 cm of coax for each.\nSCOPE 1 goes to the pins marked BNC1, and SCOPE 2 to BNC2.\nInner wire to pin 1, the square pad. Braid to the socket's body and pin 2.\nCheck that the two aren't shorted.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "black"
+     ],
+     "d": 2.5,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "scope_sockets[0]",
+       0,
+       0,
+       -11
+      ],
+      [
+       "scope_sockets[1]",
+       0,
+       0,
+       -11
+      ]
+     ],
+     "to": [
+      [
+       "main_board",
+       73.66,
+       15.88,
+       -12.6
+      ],
+      [
+       "main_board",
+       81.91,
+       22.86,
+       -12.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the headphone jack to J7",
+   "note": "Pin 1, the square pad: tip and ring together.\nPin 2: the tip's switched contact.\nPin 3: the sleeve.\nWith no plug in, pins 1 and 2 should beep on a meter. With a plug in, they shouldn't.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "yellow",
+      "black"
+     ],
+     "d": 1.2,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "phones",
+       -2.8,
+       0,
+       -15
+      ],
+      [
+       "phones",
+       0,
+       3,
+       -15
+      ],
+      [
+       "phones",
+       2.8,
+       0,
+       -15
+      ]
+     ],
+     "to": [
+      [
+       "main_board",
+       -12.7,
+       49.53,
+       -12.6
+      ],
+      [
+       "main_board",
+       -10.16,
+       49.53,
+       -12.6
+      ],
+      [
+       "main_board",
+       -7.62,
+       49.53,
+       -12.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Set the main board in the tray",
+   "note": "Fold the wires under the board and lower it straight down.\nIt should rest on all nine posts.\nThe jacks, USB-C and HDMI sockets drop into the notches in the wall.",
+   "moves": [
+    {
+     "add": "main_board",
+     "on": "tray",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the speaker to the board",
+   "note": "Lay the cover beside the tray and solder both wires to the pins marked LS1.\nLeave about 15 cm so that the case can open.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.2,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "speaker",
+       -4,
+       15,
+       2
+      ],
+      [
+       "speaker",
+       4,
+       15,
+       2
+      ]
+     ],
+     "to": [
+      [
+       "main_board",
+       -10.16,
+       45.09,
+       -11
+      ],
+      [
+       "main_board",
+       -12.7,
+       45.09,
+       -11
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Set the button caps on their switches",
+   "note": "Rim side down. They sit loosely until the cover holds them in.",
+   "moves": [
+    {
+     "add": [
+      "button_1"
+     ],
+     "on": "switches[0]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    },
+    {
+     "add": [
+      "button_2"
+     ],
+     "on": "switches[1]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    },
+    {
+     "add": [
+      "button_3"
+     ],
+     "on": "switches[2]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    },
+    {
+     "add": [
+      "button_4"
+     ],
+     "on": "switches[3]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Close the cover",
+   "note": "Tuck the wires clear of the posts.\nEase the connector and buttons up through their openings.\nIf it won't close, look for a trapped wire. Don't force it.\nPress each button to check that it doesn't stick.",
+   "moves": [
+    {
+     "add": "cover",
+     "on": "tray",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Drive the six case screws",
+   "note": "Turn it over on a soft cloth.\nStart all six by hand, then tighten them evenly until snug.",
+   "moves": [
+    {
+     "add": "case_screws",
+     "on": "tray",
+     "from": [
+      0,
+      0.1322,
+      -0.9912
+     ],
+     "up": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stick on the four feet",
+   "moves": [
+    {
+     "add": "feet",
+     "on": "tray",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Push on the knobs",
+   "note": "Turn each control to its middle and point the knob's line straight back.\nPress until it grips. The springy fingers inside hold the shaft.\nAluminum knobs: leave a 1 mm gap above the cover, then tighten the set screw.",
+   "moves": [
+    {
+     "add": [
+      "knob_a"
+     ],
+     "on": "pots[0]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "up": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "knob_b"
+     ],
+     "on": "pots[1]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    },
+    {
+     "add": [
+      "knob_c"
+     ],
+     "on": "pots[2]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    },
+    {
+     "add": [
+      "knob_d"
+     ],
+     "on": "pots[3]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Plug in the current link",
+   "note": "It carries the card's supply current.\nTo measure current, pull it out and put a meter set to mA across the two sockets.",
+   "moves": [
+    {
+     "add": "current_link",
+     "on": "current_sockets[0]",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ],
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Solder the project card",
+   "note": "Follow that card's own parts list, since each card differs.\nResistors first, then test loops, jumpers, chip sockets and capacitors.\nCapacitors: the stripe is the minus side.\nKeep solder off the gold fingers.",
+   "moves": [
+    {
+     "add": [
+      "card_resistors",
+      "test_loops",
+      "current_jumpers",
+      "timer_chip",
+      "counter_chip",
+      "card_caps"
+     ],
+     "on": "card",
+     "from": [
+      0,
+      -0.9912,
+      -0.1322
+     ]
+    }
+   ],
+   "solder": {
+    "parts": [
+     "card_resistors",
+     "test_loops",
+     "current_jumpers",
+     "timer_chip",
+     "counter_chip",
+     "card_caps"
+    ],
+    "on": "card",
+    "trim": true
+   }
+  },
+  {
+   "title": "Screw the grip onto the card",
+   "note": "Slide the grip over the top edge until the holes line up.\nDrive two M2.5 screws from the front, just snug.\nAluminum grip: line its slot with insulating tape first. The screw holes in its back half must be tapped M2.5.",
+   "moves": [
+    {
+     "add": "card_grip",
+     "on": "card",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    },
+    {
+     "add": "grip_screws",
+     "on": "card_grip",
+     "from": [
+      0,
+      -0.9912,
+      -0.1322
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Plug the card in",
+   "note": "Turn the console off first, every time.\nPrinted side toward you. Let the grooves guide it, then push straight down.\nTurn it on. If anything smells or gets hot, unplug USB.",
+   "moves": [
+    {
+     "add": "card",
+     "on": "card_guide",
+     "from": [
+      0,
+      -0.1322,
+      0.9912
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connect a computer scope if you have one",
+   "note": "Scope with BNC inputs: run a cable from SCOPE 1 or SCOPE 2.\nScope with loose wires: push its ground wire on first, then a signal wire, onto the pins in the deck.\nCheck that the scope accepts at least 10 V before you connect it."
+  },
+  {
+   "title": "Plug in headphones if you like",
+   "note": "Turn the volume knob all the way down first.\nPlug in at the back. The speaker should go quiet.\nPut them on only after you've set the volume."
+  }
+ ]
+}

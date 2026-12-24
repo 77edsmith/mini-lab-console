@@ -1,0 +1,21 @@
+Qty,Part,Type,Labels
+5,10k,"Resistor, 1/4 W",R1 R2 R3 R8 R9
+2,1k,"Resistor, 1/4 W",R4 R5
+1,100 ohm,"Resistor, 1/4 W",R6
+1,47k,"Resistor, 1/4 W",R7
+1,10 ohm,"Resistor, 1/4 W",R10
+1,Wire link (0 ohm),"Resistor, 1/4 W",R11
+1,LM393P,"Chip, 8-pin DIP + socket",U1
+1,LM386N-1,"Chip, 8-pin DIP + socket",U2
+2,100nF,"Ceramic capacitor, 5 mm lead spacing",C3 C6
+1,47nF,"Ceramic capacitor, 5 mm lead spacing",C7
+2,LED red 3mm,"LED, 3 mm",D1 D2
+1,Infrared LED 5mm 940nm,,D3
+1,"Phototransistor 5mm, 940nm",,Q9
+1,2N3904,TO-92 part,Q1
+3,Pin header,Pin header 1x2,JI1 JI2 JP1
+8,Test loop,"Test loop, Keystone 5005 or similar",S1 S2 S3 S4 S5 GND +9V +5V
+2,47uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C1 C2
+2,1uF 50V,"Electrolytic capacitor, up to 6.3 mm wide",C4 C5
+1,220uF 16V,"Electrolytic capacitor, up to 8 mm wide",C8
+1,"Photoresistor, 10k to 20k",,LDR1

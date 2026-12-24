@@ -1,0 +1,32 @@
+partdown 2
+part "Knob" {
+  material "PETG"
+  color "#f2b233"
+  made by print(walls: 3, infill: 30)
+  or bought
+
+  param d: length = 22 in 16..28 "Diameter"
+  param height: length = 14 in 10..18 "Height"
+  param shaft_d: length = 5.95 in 5.8..6.4 "Shaft hole"
+
+  sketch skirt_plan on xy { outline = circle(d: d) }
+  skirt = extrude(skirt_plan, 3)
+  sketch grip_plan on xy(3) { grip = circle(d: d - 4) - spin(circle(d: 2.4, center: [d / 2 - 1.4, 0]), count: 18) }
+  grip = extrude(grip_plan, height - 3)
+  crown = chamfer(edges(grip.top), 0.8)
+  // A pale line shows where the knob points
+  sketch pointer_plan on grip.top { pointer = rect(1.6, 6.5, center: [0, d / 2 - 6.2]) }
+  pointer = cut(pointer_plan, depth: 0.5)
+  color pointer.floor "#fff8e8"
+  // Slides onto the control's shaft
+  bore = hole(skirt.bottom, at: [0, 0], d: shaft_d, depth: 9)
+  // Four springy fingers grip the shaft, so the fit forgives printer error
+  sketch finger_plan on skirt.bottom {
+    gap = circle(d: 11.4) - circle(d: 8.8)
+    slits = rect(1, 11) + rect(11, 1)
+    relief = gap + slits
+  }
+  fingers = cut(finger_plan, depth: 8.6)
+  frame print_bed = place(skirt.bottom, at: [9, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

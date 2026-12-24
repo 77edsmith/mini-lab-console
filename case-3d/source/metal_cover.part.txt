@@ -1,0 +1,98 @@
+partdown 2
+part "Metal deck cover" {
+  // The folded-sheet option for the case: same outside size and openings as the printed cover
+  material "5052-H32" (density: 0.00268 g/mm3, modulus: 70300 MPa, yield: 193 MPa)
+  color "#c9ccd1"
+  made by laser then bend then coat
+
+  param width: length = 220 in 200..260 "Width"
+  param depth: length = 150 in 140..180 "Depth"
+  param t: length = 2 in 1.5..2.5 "Sheet thickness"
+  param lip_h: length = 14 in 12..16 "Edge height"
+
+  sketch plan on xy { outline = rect(width, depth) }
+  sheet = extrude(plan, t, down: true)
+  left_edge = flange(sheet.left, lip_h, flush: true, radius: 2, inset: 4.2, wider: 1.7)
+  right_edge = flange(sheet.right, lip_h, flush: true, radius: 2, inset: 4.2, wider: 1.7)
+  front_edge = flange(sheet.front, lip_h, flush: true, radius: 2, wider: 3.8)
+  back_edge = flange(sheet.back, lip_h, flush: true, radius: 2, wider: 3.8)
+  // Pressed-in blind standoffs take the case screws
+  standoff_holes = hole(sheet.start, at: [[-97, 62], [0, 62], [97, 62], [-97, -62], [0, -62], [97, -62]], d: 4.2)
+  sketch grille_plan on xy { holes = repeat(circle(d: 2.6), at: spread(circle(d: 37, center: [72, 36]), step: 4.4, margin: 1.4, stagger: true)) }
+  grille = cut(grille_plan, depth: 2.6)
+  sketch openings_plan on xy {
+    slot_opening = rect(77, 11, center: [-30, 38], corner: 1)
+    screen_opening = rect(57, 30, center: [-68, 3], corner: 1.5)
+    knob_openings = repeat(circle(d: 7.6), at: [[-82, -42], [-46, -42], [-10, -42], [26, -42]])
+    button_openings = repeat(rect(12.6, 12.6, corner: 2.4), at: [[64, -32], [85, -32], [64, -54], [85, -54]])
+    led_openings = repeat(circle(d: 3.4), at: row(from: [-20, 4], to: [50, 4], count: 8))
+    signal_sockets = repeat(circle(d: 5.5), at: row(from: [-20, -8], to: [50, -8], count: 8))
+    supply_sockets = repeat(circle(d: 5.5), at: [[-20, -19], [-10, -19], [0, -19], [10, -19], [20, -19], [40, -19], [50, -19]])
+    power_opening = circle(d: 14.4, center: [85, 2])
+    header_opening = rect(6.4, 21.6, center: [65, -5], corner: 0.8)
+    guide_screws = repeat(circle(d: 2.8), at: [[-83.8, 38], [23.8, 38]])
+  }
+  openings = cut(openings_plan, depth: 2.6)
+  // Slots open downward, so the cover drops over the jacks and the USB-C and HDMI sockets
+  sketch jack_plan on yz(130) { slots = repeat(circle(d: 6.6), at: [[10, -8.5], [22, -8.5], [34, -8.5], [46, -8.5]]) + repeat(rect(6.6, 10), at: [[10, -13.5], [22, -13.5], [34, -13.5], [46, -13.5]]) }
+  jack_slots = cut(jack_plan, depth: 30)
+  sketch usb_plan on xz(-65) { slots = rect(13.5, 7.5, center: [32, -9.4], corner: 3) + rect(13.5, 8, center: [32, -13.4]) + rect(21.6, 10.8, center: [81.2, -8.2], corner: 2) + rect(21.6, 8, center: [81.2, -13.4]) }
+  usb_slot = cut(usb_plan, depth: 30)
+  // The name sits left of the back right standoff
+  // Marked by laser after coating; the depth only shows where
+  sketch name_plan on place(origin: [-14, -1, 0], z: [0, 0, 1], x: [1, 0, 0]) { name = text("Mini Lab Console", height: 5.8, font: bold, at: [68.6, 65.6], align: center) }
+  logo = cut(name_plan, depth: 0.1)
+  color logo.floor "#5a4a80"
+  sketch symbol_plan on place(origin: [-14, -1, 0], z: [0, 0, 1], x: [1, 0, 0]) {
+    chip_555 = rect(8.6, 4.8, center: [37.5, 59.4], corner: 0.6) - text("555", height: 3.2, font: bold, at: [37.5, 57.8], align: center)
+    chip_pins = repeat(rect(0.9, 0.8), at: [[34.5, 62.2], [36.5, 62.2], [38.5, 62.2], [40.5, 62.2], [34.5, 56.6], [36.5, 56.6], [38.5, 56.6], [40.5, 56.6]])
+    op_amp = stroke([[45, 56.5], [45, 62.3], [49.2, 59.4], [45, 56.5]], width: 0.6) + rect(1.1, 0.45, center: [46.05, 60.35]) + rect(1.1, 0.45, center: [46.05, 58.45]) + rect(0.45, 1.1, center: [46.05, 58.45]) + stroke([[44, 60.7], [45, 60.7]], width: 0.5) + stroke([[44, 58.1], [45, 58.1]], width: 0.5) + stroke([[49.1, 59.4], [49.9, 59.4]], width: 0.5)
+    wave = stroke([51.3, 59.4], spline([[51.97, 61.03], [52.65, 61.7], [53.32, 61.03], [54, 59.4], [54.68, 57.77], [55.35, 57.1], [56.03, 57.77], [56.7, 59.4]]), width: 0.8)
+    speaker = polygon([[58.5, 58.3], [59.7, 58.3], [61.4, 56.7], [61.4, 62.1], [59.7, 60.5], [58.5, 60.5]]) + stroke([[62.2, 60.6], [62.6, 59.4], [62.2, 58.2]], width: 0.6) + stroke([[63.2, 61.7], [63.9, 59.4], [63.2, 57.1]], width: 0.6)
+    transistor = (circle(d: 5.8, center: [68.2, 59.4]) - circle(d: 4.8, center: [68.2, 59.4])) + stroke([[67.2, 57.8], [67.2, 61]], width: 0.7) + stroke([[65.5, 59.4], [67.2, 59.4]], width: 0.5) + stroke([[67.2, 60], [69.2, 61], [69.2, 62]], width: 0.5) + stroke([[67.2, 58.8], [69.2, 57.8], [69.2, 56.8]], width: 0.5)
+    logic_gate = path([73.5, 56.9], line([75, 56.9]), arc([75, 61.9], through: [77.5, 59.4]), line([73.5, 61.9])) - path([74.1, 57.5], line([75, 57.5]), arc([75, 61.3], through: [76.9, 59.4]), line([74.1, 61.3])) + stroke([[72.4, 60.6], [73.7, 60.6]], width: 0.5) + stroke([[72.4, 58.2], [73.7, 58.2]], width: 0.5) + stroke([[77.3, 59.4], [78.2, 59.4]], width: 0.5)
+    digit = rect(2.1, 0.75, center: [82.4, 62.1]) + rect(2.1, 0.75, center: [82.4, 59.4]) + rect(2.1, 0.75, center: [82.4, 56.7]) + rect(0.75, 1.75, center: [80.85, 60.75]) + rect(0.75, 1.75, center: [80.85, 58.05]) + rect(0.75, 1.75, center: [83.95, 60.75]) + rect(0.75, 1.75, center: [83.95, 58.05])
+    led = polygon([[88, 57], [88, 60.6], [90.5, 58.8]]) + rect(0.6, 3.6, center: [90.85, 58.8]) + stroke([[86.8, 58.8], [88.1, 58.8]], width: 0.5) + stroke([[90.9, 58.8], [92.2, 58.8]], width: 0.5) + stroke([[89.3, 60.8], [90.5, 62.3]], width: 0.55) + stroke([[90.7, 61], [91.8, 62.3]], width: 0.55)
+    motor = (circle(d: 5.8, center: [96.6, 59.4]) - circle(d: 4.7, center: [96.6, 59.4])) + text("M", height: 2.7, font: bold, at: [96.6, 58.05], align: center)
+    antenna = stroke([[103.7, 56.5], [103.7, 62.3]], width: 0.7) + stroke([[101.4, 62.1], [103.7, 59.5], [106, 62.1]], width: 0.6) + stroke([[101.4, 62.1], [106, 62.1]], width: 0.6)
+  }
+  symbols = cut(symbol_plan, depth: 0.1)
+  color symbols.floor "#5a4a80"
+  sketch label_plan on xy {
+    a = text("A", height: 4, font: bold, at: [-82, -66], align: center)
+    b = text("B", height: 4, font: bold, at: [-46, -66], align: center)
+    c = text("C", height: 4, font: bold, at: [-10, -66], align: center)
+    d = text("D", height: 4, font: bold, at: [26, -66], align: center)
+    one = text("1", height: 3.4, font: bold, at: [75, -33.7], align: center)
+    three = text("2", height: 3.4, font: bold, at: [96, -33.7], align: center)
+    two = text("3", height: 3.4, font: bold, at: [75, -55.7], align: center)
+    four = text("4", height: 3.4, font: bold, at: [96, -55.7], align: center)
+    probes = text("PINS S1-S8", height: 2.2, font: bold, at: [65, -19.5], align: center)
+    power = text("POWER", height: 2.8, font: bold, at: [85, -9], align: center)
+    signals = text("SIGNALS", height: 2.8, font: bold, at: [15, 9], align: center)
+    s1 = text("S1", height: 2.2, font: bold, at: [-20, -3.8], align: center)
+    s2 = text("S2", height: 2.2, font: bold, at: [-10, -3.8], align: center)
+    s3 = text("S3", height: 2.2, font: bold, at: [0, -3.8], align: center)
+    s4 = text("S4", height: 2.2, font: bold, at: [10, -3.8], align: center)
+    s5 = text("S5", height: 2.2, font: bold, at: [20, -3.8], align: center)
+    s6 = text("S6", height: 2.2, font: bold, at: [30, -3.8], align: center)
+    s7 = text("S7", height: 2.2, font: bold, at: [40, -3.8], align: center)
+    s8 = text("S8", height: 2.2, font: bold, at: [50, -3.8], align: center)
+    g1 = text("GND", height: 2.2, font: bold, at: [-20, -14.8], align: center)
+    g2 = text("GND", height: 2.2, font: bold, at: [-10, -14.8], align: center)
+    p5 = text("+5", height: 2.2, font: bold, at: [0, -14.8], align: center)
+    p9 = text("+9", height: 2.2, font: bold, at: [10, -14.8], align: center)
+    n9 = text("-9", height: 2.2, font: bold, at: [20, -14.8], align: center)
+    amps = text("CURRENT", height: 2.2, font: bold, at: [45, -14.8], align: center)
+    ticks = repeat(rect(0.8, 2.6), at: [[-82, -27], [-46, -27], [-10, -27], [26, -27]])
+  }
+  labels = cut(label_plan, depth: 0.1)
+  color labels.floor "#5a4a80"
+
+  frame deck = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame standoffs = axis(standoff_holes, at: sheet.start)
+  frame speaker_seat = place(origin: [72, 36, -t], z: [0, 0, -1], x: [1, 0, 0])
+  frame guide_seat = place(origin: [-30, 38, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame guide_screw_l = place(origin: [-83.8, 38, -t], z: [0, 0, -1], x: [1, 0, 0])
+  frame guide_screw_r = place(origin: [23.8, 38, -t], z: [0, 0, -1], x: [1, 0, 0])
+}

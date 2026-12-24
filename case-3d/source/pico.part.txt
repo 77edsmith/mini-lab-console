@@ -1,0 +1,28 @@
+partdown 2
+part "Pico 2 W controller" {
+  material "FR4" (density: 0.0025 g/mm3)
+  color "#2f7a4d"
+  bought
+  designation "Raspberry Pi Pico 2 W, without header pins"
+
+  // Origin is under the middle of the board, USB toward +y
+  sketch plan on xy { board = rect(21, 51, corner: 0.5) - repeat(circle(d: 1), at: grid(center: [0, 0], count: [2, 20], step: [17.78, 2.54])) }
+  board = extrude(plan, 1)
+  sketch pad_plan on board.top { pads = repeat(rect(1.6, 1.5), at: grid(center: [0, 0], count: [2, 20], step: [19.4, 2.54])) }
+  pads = extrude(pad_plan, 0.04)
+  color pads "#d8b45a"
+  // The micro-USB socket stays inside the case, unused
+  sketch usb_plan on board.top { usb = rect(7.5, 5.6, center: [0, 24], corner: 0.4) }
+  usb = extrude(usb_plan, 2.6)
+  sketch mouth_plan on xz(-23) { mouth = rect(6.6, 1.7, center: [0, 2.3], corner: 0.5) }
+  mouth = cut(mouth_plan, depth: 5)
+  color usb "#c3c7cd"
+  sketch chip_plan on board.top { chip = rect(7, 7, center: [0, 2]) }
+  chip = extrude(chip_plan, 0.9)
+  color chip "#2b2a30"
+  // Radio can, with the antenna past it at the far end
+  sketch can_plan on board.top { can = rect(10, 11, center: [-1, -12]) }
+  can = extrude(can_plan, 1.7)
+  color can "#c3c7cd"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
