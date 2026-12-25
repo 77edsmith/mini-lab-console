@@ -1,0 +1,26 @@
+Connection,Joins these pins
++9V,JI1 pin 1
++9V,"JI1 pin 2, C1 pin 1, U1 pin 8, C4 pin 1, R3 pin 1"
+GND,"C1 pin 2, C2 pin 1, C3 pin 2, C4 pin 2, C5 pin 2, C6 pin 2, R1 pin 2, R5 pin 2, C9 pin 2, U2 pin 2, U2 pin 4, C11 pin 2, C12 pin 2, R8 pin 2"
+-9V,JI3 pin 1
+-9V,"JI3 pin 2, C2 pin 2, U1 pin 4, C5 pin 1"
++5V,JI2 pin 1
++5V,"JI2 pin 2, C3 pin 1, U2 pin 6, C11 pin 1"
+S1,"U1 pin 1, RT1 pin 2, RT1 pin 3, R2 pin 1, JP1 pin 1"
+CR,"U1 pin 2, C6 pin 1, RT1 pin 1"
+HY,"U1 pin 3, R1 pin 1, R2 pin 2"
+BI,"U1 pin 5, R5 pin 1"
+TA,"U1 pin 6, D1 pin 1, C7 pin 1, RT2 pin 1"
+S3,"U1 pin 7, C8 pin 2, C10 pin 1"
+STR,"JP1 pin 2, R4 pin 1"
+BTN1,"JP1 pin 3, R3 pin 2"
+DA,"R4 pin 2, D1 pin 2"
+S2,"C7 pin 2, C8 pin 1"
+TB,"RT2 pin 2, RT2 pin 3, C9 pin 1"
+VC,"C10 pin 2, R6 pin 1"
+VIN,R6 pin 2
+VOL,U2 pin 3
+S4,"U2 pin 5, R7 pin 1, C13 pin 1"
+ZB,"R7 pin 2, C12 pin 1"
+SPK+,C13 pin 2
+SPK-,R8 pin 1

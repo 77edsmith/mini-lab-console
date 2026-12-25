@@ -1,0 +1,13 @@
+Quantity,Part,Marked on the board,"Price each, USD","Total, USD",Price type,Supplier
+2,Pin header 1x2 + jumper cap,"JI2, JP1",0.06,0.12,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 47uF 25V",C1,0.07,0.07,Estimate,Tayda Electronics
+1,Arduino Nano (in sockets),A1,8.00,8.00,Estimate,Amazon or similar
+2,"Female socket strip 1x15, for the Arduino",A1,0.30,0.60,Estimate,Tayda Electronics
+8,"Resistor 1/4 W, 470 ohm","R1, R2, R3, R4, R5, R6, R7, R8",0.02,0.16,Estimate,Tayda Electronics
+2,"Resistor 1/4 W, 1k ohm","R9, R10",0.02,0.04,Estimate,Tayda Electronics
+1,"Ceramic capacitor, 100nF",C2,0.05,0.05,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 10uF 25V",C3,0.07,0.07,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 220 ohm",R11,0.02,0.02,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 0 ohm",R12,0.02,0.02,Estimate,Tayda Electronics
+1,Pin header 1x4,JP2,0.05,0.05,Estimate,Tayda Electronics
+1,"Female socket strip, double row 2x24, 2.54 mm",J9,1.50,1.50,Estimate,DigiKey

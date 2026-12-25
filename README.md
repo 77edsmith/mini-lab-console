@@ -56,7 +56,7 @@ The two case halves need a bed of about 230 x 160 mm. Test one knob and one butt
 
 ## Book project cards
 
-`project-cards` holds 11 smaller cards. Each is one circuit adapted from Forrest M. Mims III's notebooks, credited by book and page on the card, plus card 14, a plain breakout card. Every one has a 2x24 breakout port for wiring it to a breadboard. These are untested too. See the guide in that folder.
+`project-cards` holds 24 smaller cards. Cards 101 to 1101 are circuits adapted from Forrest M. Mims III's notebooks, credited by book and page on the card. Cards 01 to 12 are the topic cards made smaller. Card 14 is a plain breakout card. Every one has a 2x24 breakout port for wiring it to a breadboard. These are untested too. See the guide in that folder.
 
 ![Project cards](images/project-cards.png)
 

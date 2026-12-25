@@ -1,16 +1,16 @@
-Quantity,Part,Marked on the board
-1,Pin header 1x2 + jumper cap,JI1
-2,"Electrolytic capacitor, 47uF 25V","C1, C2"
-1,"Screw terminal, 2 way, 5.08 mm",J1
-1,"Resistor 1/4 W, 4.7k ohm",R1
-1,"Resistor 1/4 W, 22k ohm",R2
-1,"Resistor 1/4 W, 10k ohm",R3
-1,LM741CN,U1
-2,"IC socket, 8 pin","U1, U2"
-3,"Ceramic capacitor, 100nF","C3, C4, C5"
-1,NE555P,U2
-2,"Resistor 1/4 W, 1k ohm","R4, R5"
-1,"Electrolytic capacitor, 10uF 25V",C6
-1,"Resistor 1/4 W, 220 ohm",R6
-1,"Resistor 1/4 W, 0 ohm",R7
-1,"Female socket strip, double row 2x24, 2.54 mm",J9
+Quantity,Part,Marked on the board,"Price each, USD","Total, USD",Price type,Supplier
+1,Pin header 1x2 + jumper cap,JI1,0.06,0.06,Estimate,Tayda Electronics
+2,"Electrolytic capacitor, 47uF 25V","C1, C2",0.07,0.14,Estimate,Tayda Electronics
+1,"Screw terminal, 2 way, 5.08 mm",J1,0.35,0.35,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 4.7k ohm",R1,0.02,0.02,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 22k ohm",R2,0.02,0.02,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 10k ohm",R3,0.02,0.02,Estimate,Tayda Electronics
+1,LM741CN,U1,0.99,0.99,Published price,Jameco
+2,"IC socket, 8 pin","U1, U2",0.03,0.06,Published price,Tayda Electronics
+3,"Ceramic capacitor, 100nF","C3, C4, C5",0.05,0.15,Estimate,Tayda Electronics
+1,NE555P,U2,0.25,0.25,Published price,Tayda Electronics
+2,"Resistor 1/4 W, 1k ohm","R4, R5",0.02,0.04,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 10uF 25V",C6,0.07,0.07,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 220 ohm",R6,0.02,0.02,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 0 ohm",R7,0.02,0.02,Estimate,Tayda Electronics
+1,"Female socket strip, double row 2x24, 2.54 mm",J9,1.50,1.50,Estimate,DigiKey

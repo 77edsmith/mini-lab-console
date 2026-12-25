@@ -1,0 +1,23 @@
+Quantity,Part,Marked on the board,"Price each, USD","Total, USD",Price type,Supplier
+1,Pin header 1x2 + jumper cap,JI2,0.06,0.06,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 47uF 25V",C1,0.07,0.07,Estimate,Tayda Electronics
+1,NE555P,U1,0.25,0.25,Published price,Tayda Electronics
+1,"IC socket, 8 pin",U1,0.03,0.03,Published price,Tayda Electronics
+4,"Ceramic capacitor, 100nF","C2, C6, C7, C8",0.05,0.20,Estimate,Tayda Electronics
+2,"Resistor 1/4 W, 1k ohm","R1, R2",0.02,0.04,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 10uF 25V",C3,0.07,0.07,Estimate,Tayda Electronics
+1,"Ceramic capacitor, 10nF",C4,0.05,0.05,Estimate,Tayda Electronics
+1,Pin header 1x3 + jumper cap,JP1,0.07,0.07,Estimate,Tayda Electronics
+3,"Resistor 1/4 W, 10k ohm","R3, R4, R6",0.02,0.06,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 1uF 50V",C5,0.07,0.07,Estimate,Tayda Electronics
+1,2N3906,Q1,0.05,0.05,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 100k ohm",R5,0.02,0.02,Estimate,Tayda Electronics
+2,CD4026BE,"U2, U3",1.45,2.90,Published price,DigiKey
+2,"IC socket, 16 pin","U2, U3",0.06,0.12,Published price,Tayda Electronics
+2,"7-segment, 0.56 in, common cathode","DS1, DS2",0.70,1.40,Estimate,Tayda Electronics
+14,"Resistor 1/4 W, 470 ohm","R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20",0.02,0.28,Estimate,Tayda Electronics
+1,CD4013BE,U4,0.50,0.50,Estimate,Tayda Electronics
+1,"IC socket, 14 pin",U4,0.05,0.05,Estimate,Tayda Electronics
+2,LED red 3mm,"D1, D2",0.04,0.08,Estimate,Tayda Electronics
+2,"Resistor 1/4 W, 2.2k ohm","R21, R22",0.02,0.04,Estimate,Tayda Electronics
+1,"Female socket strip, double row 2x24, 2.54 mm",J9,1.50,1.50,Estimate,DigiKey

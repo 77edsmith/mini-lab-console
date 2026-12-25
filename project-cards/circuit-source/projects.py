@@ -175,6 +175,10 @@ c.sigs(**{f'S{i}':f'Signal {i}, yours to use' for i in range(1,9)})
 c.steps=['Plug the card into the console. Run jumper wires from the port to a breadboard on the table.','Your breadboard now has the console power, knobs, buttons, jacks and speaker.','Wire anything you want to see to S1 to S8, and it shows on the signal lights and the screen.','Switch the console off before you change wires.']
 c.notes=['The 9 V supplies give only about 56 mA each. Do not short a supply.']
 
+# cards 01 to 12 again, smaller and with the breakout port. The first versions stay in boards.py and work/
+import copy
+for o in B[:12]:
+    c=copy.deepcopy(o); c.key=o.key+'-port'; c.book=''; c.changes=[]; c.flow=[]; c.topic=True; P.append(c)
 # how each card works as a building block in a bigger circuit
 IO={101:('+9V',['S4 is the stepped tone. S1 is a steady stream of pulses.'],[]),
 201:('+9V, -9V and +5V',['S3 is the drum sound before the volume knob.'],['With STRIKE on 2-3, touch B1 to GND to strike the drum.']),

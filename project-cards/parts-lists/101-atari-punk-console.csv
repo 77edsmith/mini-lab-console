@@ -1,15 +1,15 @@
-Quantity,Part,Marked on the board
-1,Pin header 1x2 + jumper cap,JI1
-1,"Electrolytic capacitor, 47uF 25V",C1
-2,"Resistor 1/4 W, 1k ohm","R1, R3"
-1,"Resistor 1/4 W, 220 ohm",R2
-1,"Ceramic capacitor, 47nF",C2
-1,"Ceramic capacitor, 220nF",C3
-1,NE556N,U1
-1,"IC socket, 14 pin",U1
-1,"Ceramic capacitor, 100nF",C4
-2,"Ceramic capacitor, 10nF","C5, C6"
-1,"Electrolytic capacitor, 10uF 25V",C7
-1,"Resistor 1/4 W, 100 ohm",R4
-1,"Resistor 1/4 W, 0 ohm",R5
-1,"Female socket strip, double row 2x24, 2.54 mm",J9
+Quantity,Part,Marked on the board,"Price each, USD","Total, USD",Price type,Supplier
+1,Pin header 1x2 + jumper cap,JI1,0.06,0.06,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 47uF 25V",C1,0.07,0.07,Estimate,Tayda Electronics
+2,"Resistor 1/4 W, 1k ohm","R1, R3",0.02,0.04,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 220 ohm",R2,0.02,0.02,Estimate,Tayda Electronics
+1,"Ceramic capacitor, 47nF",C2,0.05,0.05,Estimate,Tayda Electronics
+1,"Ceramic capacitor, 220nF",C3,0.05,0.05,Estimate,Tayda Electronics
+1,NE556N,U1,0.60,0.60,Estimate,Tayda Electronics
+1,"IC socket, 14 pin",U1,0.05,0.05,Estimate,Tayda Electronics
+1,"Ceramic capacitor, 100nF",C4,0.05,0.05,Estimate,Tayda Electronics
+2,"Ceramic capacitor, 10nF","C5, C6",0.05,0.10,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 10uF 25V",C7,0.07,0.07,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 100 ohm",R4,0.02,0.02,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 0 ohm",R5,0.02,0.02,Estimate,Tayda Electronics
+1,"Female socket strip, double row 2x24, 2.54 mm",J9,1.50,1.50,Estimate,DigiKey
