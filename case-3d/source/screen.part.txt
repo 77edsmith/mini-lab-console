@@ -1,0 +1,29 @@
+partdown 2
+part "Signal screen" {
+  // rough: generic 2.42 inch OLED module; check its outline and mounting against the one bought
+  material "Glass and FR4" (density: 0.002 g/mm3)
+  color "#262130"
+  bought
+  designation "OLED graphic display module 2.42 inch, 128 x 64, with socket strip and two M2 x 5 spacers"
+  param width: length = 72 in 60..80 "Module width"
+  param depth: length = 43 in 35..50 "Module depth"
+
+  // Header strip lifts the module off the main board
+  sketch header_plan on xy { header = rect(20, 2.5, center: [0, 19]) }
+  header = extrude(header_plan, 5.2)
+  // Two spacers hold up the front edge
+  sketch spacer_plan on xy { spacers = repeat(circle(d: 4), at: [[-32, -18], [32, -18]]) }
+  spacers = extrude(spacer_plan, 5.2)
+  sketch plan on xy(5) { module = rect(width, depth, corner: 1.5) }
+  module = extrude(plan, 1.6)
+  sketch glass_plan on module.top { glass = rect(60.5, 37) }
+  glass = extrude(glass_plan, 1.6)
+  // A sample of what it shows: the wave, then volts and current
+  sketch trace_plan on glass.top {
+    wave = stroke([[-26, 0], [-22, 0], [-22, 9], [-14, 9], [-14, 0], [-6, 0], [-6, 9], [2, 9], [2, 0], [10, 0], [10, 9], [18, 9], [18, 0], [26, 0]], width: 0.9)
+    readout = text("5.00 V   12.4 mA", height: 4, font: bold, at: [0, -10], align: center)
+  }
+  trace = extrude(trace_plan, 0.05)
+  color trace "#6ff0e0"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

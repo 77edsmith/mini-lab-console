@@ -1,0 +1,13 @@
+Qty,Part,Type,Labels
+4,10k,"Resistor, 1/4 W",R1 R5 R6 R7
+2,22k,"Resistor, 1/4 W",R2 R8
+1,1k,"Resistor, 1/4 W",R3
+1,100k,"Resistor, 1/4 W",R4
+1,TL074CN,"Chip, 14-pin DIP + socket",U1
+3,100nF,"Ceramic capacitor, 5 mm lead spacing",C3 C4 C5
+2,10nF,"Ceramic capacitor, 5 mm lead spacing",C6 C8
+3,22nF,"Ceramic capacitor, 5 mm lead spacing",C7 C9 C10
+6,Pin header,Pin header 1x2,JI1 JI3 JP2 JP3 JP4 JP5
+1,Pin header,Pin header 1x3,JP1
+8,Test loop,"Test loop, Keystone 5005 or similar",S1 S2 S3 S4 S5 GND +9V NEG9V
+2,47uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C1 C2

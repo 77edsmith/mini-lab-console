@@ -1,0 +1,10 @@
+partdown 2
+part "Scope socket nut" {
+  material "360 brass"
+  color "#c3c7cd"
+  bought
+  designation ""
+  sketch plan on xy { nut = ngon(6, across: 12.7) - circle(d: 9.45) }
+  nut = extrude(plan, 2.4, down: true)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,6 @@
+Qty,Part,Type,Labels
+3,Pin header,Pin header 1x2,JI1 JI2 JI3
+4,Test loop,"Test loop, Keystone 5005 or similar",GND +9V +5V NEG9V
+3,47uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C1 C2 C3
+1,Slot row A,Pin header or socket 1x24,JA
+1,Slot row B,Pin header or socket 1x24,JB

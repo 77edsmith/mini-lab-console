@@ -1,0 +1,11 @@
+partdown 2
+part "LED" {
+  material "Epoxy" (density: 0.0012 g/mm3)
+  color "#ff5a48"
+  bought
+  designation "LED 3 mm, red"
+  param height: length = 12.5 in 5..15 "Height above the board"
+  sketch half_plan on xz { half = path([0, 0], line([1.5, 0]), line([1.5, height - 1.5]), arc([0, height], center: [0, height - 1.5], way: ccw)) }
+  body = revolve(half_plan, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Scope socket" {
+  // rough: generic bulkhead BNC; check the hole and nut against the one bought
+  material "360 brass"
+  color "#c3c7cd"
+  bought
+  designation "BNC female bulkhead socket, 50 ohm, 9.5 mm panel hole, with nut and solder tail"
+
+  // Origin is on the outside of the wall, z points out
+  sketch flange_plan on xy { flange = circle(d: 14) }
+  flange = extrude(flange_plan, 1.6)
+  sketch barrel_plan on flange.top { barrel = circle(d: 9.6) }
+  barrel = extrude(barrel_plan, 11)
+  // The two bayonet lugs
+  sketch lug_plan on xz(-6) { lug = circle(d: 2, center: [0, 8.5]) }
+  lugs = extrude(lug_plan, 12)
+  bore = hole(barrel.top, at: [0, 0], d: 8, depth: 9)
+  sketch pin_plan on bore.floor { pin = circle(d: 2) }
+  pin = extrude(pin_plan, 7)
+  color pin "#d8b45a"
+  sketch shank_plan on xy { shank = circle(d: 9.4) }
+  shank = extrude(shank_plan, 7, down: true)
+  sketch tail_plan on xy(-7) { tail = circle(d: 2.4) }
+  tail = extrude(tail_plan, 4, down: true)
+  frame nut_seat = place(origin: [0, 0, -2.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame wall = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

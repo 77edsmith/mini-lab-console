@@ -1,0 +1,16 @@
+partdown 2
+part "Current test socket" {
+  material "Brass and nylon" (density: 0.004 g/mm3)
+  color "#3f8fc0"
+  bought
+  designation "2 mm test socket, insulated, board mount, blue"
+  param height: length = 12 in 10..14 "Height above the board"
+  sketch plan on xy { body = circle(d: 5) }
+  body = extrude(plan, height)
+  soft = chamfer(edges(body.top, body.sides), 0.4)
+  // Takes a meter or scope probe
+  bore = hole(body.top, at: [0, 0], d: 2.1, depth: 9)
+  color bore "#d8b45a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mouth = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+}

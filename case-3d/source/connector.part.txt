@@ -1,0 +1,25 @@
+partdown 2
+part "Card connector" {
+  // rough: a typical 2 x 25 way, 2.54 mm edge connector; check the body against the one bought
+  material "PBT" (density: 0.0014 g/mm3)
+  color "#2f6f8f"
+  bought
+  designation "Card edge connector, 2 x 25 way, 2.54 mm pitch, for 1.6 mm board"
+
+  param length: length = 75 in 70..80 "Body length"
+  param height: length = 15.5 in 11..18 "Body height"
+
+  sketch plan on xy { outline = rect(length, 9, corner: 0.8) }
+  body = extrude(plan, height)
+  // The card's tongue drops in here
+  sketch slot_plan on body.top { slot = rect(64.8, 2) }
+  slot = cut(slot_plan, depth: 9.4)
+  // An off-center key stops a card going in backwards
+  sketch key_plan on xy(5.5) { key = rect(1.2, 4, center: [-12.7, 0]) }
+  key = extrude(key_plan, 9)
+  // Contact chambers
+  sketch chamber_plan on body.top { chambers = repeat(rect(1.2, 1.4), at: row(from: [-30.48, 1.6], to: [30.48, 1.6], count: 25)) + repeat(rect(1.2, 1.4), at: row(from: [-30.48, -1.6], to: [30.48, -1.6], count: 25)) - rect(3, 6, center: [-12.7, 0]) }
+  chambers = cut(chamber_plan, depth: 6)
+  color chambers "#d8b45a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

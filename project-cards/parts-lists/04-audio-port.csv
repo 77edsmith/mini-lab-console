@@ -1,0 +1,23 @@
+Quantity,Part,Marked on the board,"Price each, USD","Total, USD",Price type,Supplier
+7,Pin header 1x2 + jumper cap,"JI1, JI2, JP1, JP2, JP3, JP4, JP5",0.06,0.42,Estimate,Tayda Electronics
+2,"Electrolytic capacitor, 47uF 25V","C1, C2",0.07,0.14,Estimate,Tayda Electronics
+1,Electret microphone,MK1,0.60,0.60,Estimate,Tayda Electronics
+5,"Resistor 1/4 W, 10k ohm","R1, R4, R6, R7, R8",0.02,0.10,Estimate,Tayda Electronics
+3,"Electrolytic capacitor, 1uF 50V","C3, C4, C9",0.07,0.21,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 1M ohm",R2,0.02,0.02,Estimate,Tayda Electronics
+2,"Resistor 1/4 W, 4.7k ohm","R3, R10",0.02,0.04,Estimate,Tayda Electronics
+1,2N3904,Q1,0.05,0.05,Estimate,Tayda Electronics
+1,NE556N,U1,0.60,0.60,Estimate,Tayda Electronics
+1,"IC socket, 14 pin",U1,0.05,0.05,Estimate,Tayda Electronics
+2,"Ceramic capacitor, 100nF","C5, C10",0.05,0.10,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 68k ohm",R5,0.02,0.02,Estimate,Tayda Electronics
+3,"Electrolytic capacitor, 10uF 25V","C6, C11, C12",0.07,0.21,Estimate,Tayda Electronics
+2,"Ceramic capacitor, 10nF","C7, C8",0.05,0.10,Estimate,Tayda Electronics
+2,"Resistor 1/4 W, 100k ohm","R9, R11",0.02,0.04,Estimate,Tayda Electronics
+1,LM386N-1,U2,0.85,0.85,Published price,Tayda Electronics
+1,"IC socket, 8 pin",U2,0.03,0.03,Published price,Tayda Electronics
+1,"Resistor 1/4 W, 10 ohm",R12,0.02,0.02,Estimate,Tayda Electronics
+1,"Ceramic capacitor, 47nF",C13,0.05,0.05,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 220uF 16V",C14,0.15,0.15,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 0 ohm",R13,0.02,0.02,Estimate,Tayda Electronics
+1,"Female socket strip, double row 2x24, 2.54 mm",J9,1.50,1.50,Estimate,DigiKey

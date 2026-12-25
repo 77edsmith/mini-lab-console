@@ -1,0 +1,12 @@
+partdown 2
+part "Speaker" {
+  material "Mixed metal and paper" (density: 0.0025 g/mm3)
+  color "#6b6f78"
+  bought
+  designation "Speaker 40 mm, 8 ohm, 4 mm thick at most"
+  sketch plan on xy { rim = circle(d: 40) }
+  rim = extrude(plan, 2)
+  sketch magnet_plan on rim.top { magnet = circle(d: 20) }
+  magnet = extrude(magnet_plan, 2)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Current link" {
+  material "Brass and nylon" (density: 0.003 g/mm3)
+  color "#3f8fc0"
+  bought
+  designation "2 mm shorting plug, 10 mm pitch"
+  param pitch: length = 10 in 8..12 "Pin spacing"
+  sketch plan on xy { bar = slot(from: [0, 0], to: [pitch, 0], width: 5) }
+  bar = extrude(plan, 4)
+  sketch grip_plan on bar.top { grip = rect(7, 2, center: [pitch / 2, 0], corner: 0.6) }
+  grip = extrude(grip_plan, 5)
+  // Pins drop into both sockets and carry the card's supply current
+  sketch pin_plan on xy { pins = repeat(circle(d: 1.9), at: [[0, 0], [pitch, 0]]) }
+  pins = extrude(pin_plan, 8, down: true)
+  color pins "#d8b45a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

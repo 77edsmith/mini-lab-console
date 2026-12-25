@@ -1,0 +1,80 @@
+partdown 2
+part "Project card" {
+  // A sample card for looks; each card's order files carry its real tracks and part positions
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#6a2fb0"
+  made by "PCB fabrication"
+
+  param width: length = 100 in 80..130 "Width"
+  param height: length = 72 in 50..100 "Height above the slot"
+  param thick: length = 1.6 in 1.5..1.7 "Board thickness"
+
+  // One board: the wide card and the tongue that plugs in
+  sketch plan on xz {
+    card = rect(width, height, center: [0, height / 2], corner: 3)
+    tongue = rect(64, 12, center: [0, -4], corner: [0.8, 0.8, 0, 0])
+    key_slot = rect(1.8, 12, center: [-12.7, -5])
+    outline = card + tongue - key_slot
+  }
+  board = extrude(plan, thick, both: true)
+  // Screws for the grip bar
+  grip_holes = hole(board.front, at: [[-41, height - 4], [41, height - 4]], d: 2.7)
+  // Gold fingers, 24 a side
+  sketch finger_plan on xz(thick / 2) { fingers = repeat(rect(1.6, 7.6, center: [0, -5.6]), at: row(from: [-30.48, 0], to: [30.48, 0], count: 25)) - rect(3, 14, center: [-12.7, -5]) }
+  fingers = extrude(finger_plan, 0.03)
+  color fingers "#d8b45a"
+  back_fingers = mirror(fingers, across: xz)
+  color back_fingers "#d8b45a"
+  // Drawn-on tracks
+  sketch track_plan on xz(thick / 2) {
+    t1 = stroke([[-27.94, 0], [-27.94, 8], [-36, 16], [-36, 26]], width: 0.8)
+    t2 = stroke([[-22.86, 0], [-22.86, 10], [-31, 18], [-31, 26]], width: 0.8)
+    t3 = stroke([[-7.62, 0], [-7.62, 12], [0, 19.6], [0, 27]], width: 0.8)
+    t4 = stroke([[-2.54, 0], [-2.54, 10], [5, 17.5], [5, 27]], width: 0.8)
+    t5 = stroke([[7.62, 0], [7.62, 8], [20, 20], [20, 30]], width: 0.8)
+    t6 = stroke([[12.7, 0], [12.7, 6], [30, 23], [30, 30]], width: 0.8)
+    t7 = stroke([[17.78, 0], [17.78, 4], [40, 26], [40, 30]], width: 0.8)
+    t8 = stroke([[-23, 38], [-12, 38], [-7, 33], [-4, 33]], width: 0.8)
+    t9 = stroke([[8, 38], [10, 40], [10, 44], [40, 44]], width: 0.8)
+    t10 = stroke([[-32, 38], [-32, 46], [-43, 46], [-43, 41]], width: 0.8)
+  }
+  tracks = extrude(track_plan, 0.03)
+  color tracks "#a678e2"
+  // The project's name
+  sketch title_plan on xz(thick / 2) {
+    title = text("555 LED CHASER", height: 4.4, font: bold, at: [-45, 53], align: left)
+    number = text("CARD 01", height: 3, font: bold, at: [45, 53], align: right)
+    tag_0 = text("TP1", height: 2, font: bold, at: [-33.6, 18], align: left)
+    tag_1 = text("TP2", height: 2, font: bold, at: [-15.1, 37], align: left)
+    tag_2 = text("TP3", height: 2, font: bold, at: [2.4, 22], align: left)
+    tag_3 = text("TP4", height: 2, font: bold, at: [22.4, 23], align: left)
+    tag_4 = text("TP5", height: 2, font: bold, at: [29.4, 43], align: left)
+    tag_5 = text("TP6", height: 2, font: bold, at: [35.4, 18], align: left)
+    tag_6 = text("GND", height: 2, font: bold, at: [42.4, 9], align: left)
+    jtag_0 = text("I1", height: 2, font: bold, at: [-29.8, 45], align: left)
+    jtag_1 = text("I2", height: 2, font: bold, at: [12.8, 48.4], align: left)
+  }
+  title = extrude(title_plan, 0.03)
+  color title "#f4efe6"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame grip_seat = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame chip_a = place(origin: [-32, -0.8, 32], z: [0, -1, 0], x: [1, 0, 0])
+  frame chip_b = place(origin: [2, -0.8, 32], z: [0, -1, 0], x: [1, 0, 0])
+  frame cap_a = place(origin: [-43, -0.8, 38], z: [0, -1, 0], x: [1, 0, 0])
+  frame cap_b = place(origin: [-43, -0.8, 24], z: [0, -1, 0], x: [1, 0, 0])
+  frame res_a = place(origin: [20, -0.8, 35], z: [0, -1, 0], x: [1, 0, 0])
+  frame res_b = place(origin: [30, -0.8, 35], z: [0, -1, 0], x: [1, 0, 0])
+  frame res_c = place(origin: [40, -0.8, 35], z: [0, -1, 0], x: [1, 0, 0])
+  frame loop_0 = place(origin: [-36, -0.8, 19], z: [0, -1, 0], x: [1, 0, 0])
+  frame loop_1 = place(origin: [-17.5, -0.8, 38], z: [0, -1, 0], x: [1, 0, 0])
+  frame loop_2 = place(origin: [0, -0.8, 23], z: [0, -1, 0], x: [1, 0, 0])
+  frame loop_3 = place(origin: [20, -0.8, 24], z: [0, -1, 0], x: [1, 0, 0])
+  frame loop_4 = place(origin: [27, -0.8, 44], z: [0, -1, 0], x: [1, 0, 0])
+  frame loop_5 = place(origin: [33, -0.8, 19], z: [0, -1, 0], x: [1, 0, 0])
+  frame loop_6 = place(origin: [40, -0.8, 10], z: [0, -1, 0], x: [1, 0, 0])
+  frame jumper_0 = place(origin: [-34, -0.8, 46], z: [0, -1, 0], x: [1, 0, 0])
+  frame jumper_1 = place(origin: [14, -0.8, 44], z: [0, -1, 0], x: [1, 0, 0])
+  frame grip_screw_l = place(origin: [-41, 0, height - 4], z: [0, -1, 0], x: [1, 0, 0])
+  frame grip_screw_r = place(origin: [41, 0, height - 4], z: [0, -1, 0], x: [1, 0, 0])
+}

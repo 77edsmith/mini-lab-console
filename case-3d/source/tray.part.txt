@@ -1,0 +1,78 @@
+partdown 2
+part "Case tray" {
+  material "PETG"
+  color "#6f5f92"
+  made by print(walls: 3, infill: 20)
+  or made by machine then engrave then coat, material "6061-T6"
+  or made by injection_mold, material "ABS"
+
+  param width: length = 220 in 200..260 "Width"
+  param depth: length = 150 in 140..180 "Depth"
+  param wall: length = 2.5 in 2..4 "Wall"
+  let slope = 20 / 150
+
+  // The outline of the lower case, hanging down from the seam
+  sketch plan on xy(-8.5) { outline = rect(width, depth, corner: 14) }
+  body = extrude(plan, 50, down: true)
+  // The wedge underneath tips the deck toward the user
+  sketch wedge_plan on yz { below = polygon([[-120, -38 + 120 * slope], [120, -38 - 120 * slope], [120, -90], [-120, -90]]) }
+  wedge = cut(wedge_plan)
+  // Softens the edge that sits near the desk
+  under_edge = chamfer(edges(wedge, body.sides), 1.5)
+  // Makes room for the main board
+  hollow = shell(open: body.start, wall: wall)
+  // Posts carry the main board level with the deck
+  sketch front_post_plan on xy(-12.6) { posts = repeat(circle(d: 10), at: [[-97, -62], [0, -62], [97, -62]]) }
+  front_posts = extrude(front_post_plan, 16.5, down: true)
+  sketch back_post_plan on xy(-12.6) { posts = repeat(circle(d: 10), at: [[-97, 62], [0, 62], [97, 62]]) }
+  back_posts = extrude(back_post_plan, 32.5, down: true)
+  // Supports take the push of plugging in a card, clear of the connector's pins
+  sketch connector_post_plan on xy(-12.6) { posts = repeat(circle(d: 6), at: [[-65.5, 38], [5.5, 38]]) }
+  connector_posts = extrude(connector_post_plan, 29, down: true)
+  // And one stops the board flexing under the buttons
+  sketch button_post_plan on xy(-12.6) { post = circle(d: 6, center: [74.5, -43]) }
+  button_post = extrude(button_post_plan, 18, down: true)
+  // Clearance for the six case screws
+  sketch screw_plan on xy(-12.6) { holes = repeat(circle(d: 3.4), at: [[-97, -62], [0, -62], [97, -62], [-97, 62], [0, 62], [97, 62]]) }
+  screw_holes = cut(screw_plan)
+  // Deep wells let short screws reach from below
+  sketch well_plan on xy(-17) { wells = repeat(circle(d: 6.5), at: [[-97, -62], [0, -62], [97, -62], [-97, 62], [0, 62], [97, 62]]) }
+  wells = cut(well_plan, depth: 60)
+  // Lower half of the four jack openings
+  sketch jack_plan on yz(130) { holes = repeat(circle(d: 6.6), at: [[10, -8.5], [22, -8.5], [34, -8.5], [46, -8.5]]) }
+  jack_holes = cut(jack_plan, depth: 40)
+  // Lower half of the USB-C and HDMI openings, wide enough for the plugs' bodies
+  sketch usb_plan on xz(-65) { holes = rect(13.5, 7.5, center: [32, -9.4], corner: 3) + rect(21.6, 10.8, center: [81.2, -8.2], corner: 2) }
+  usb_hole = cut(usb_plan, depth: 30)
+
+  // Holes for the two scope sockets
+  bnc_holes = hole(body.back, at: [[-22, -27], [-42, -27]], d: 9.7, depth: 4)
+  // Hole for the headphone jack's neck
+  phones_hole = hole(body.back, at: [[20, -27]], d: 6.4, depth: 4)
+  // Names the sockets on the back
+  sketch back_label_plan on body.back {
+    one = text("SCOPE 1", height: 2.6, font: bold, at: [-22, -39.5], align: center)
+    two = text("SCOPE 2", height: 2.6, font: bold, at: [-42, -39.5], align: center)
+    phones = text("HEADPHONES", height: 2.6, font: bold, at: [20, -39.5], align: center)
+    usb = text("USB-C", height: 2.4, font: bold, at: [-32, -18], align: center)
+    hdmi = text("HDMI", height: 2.4, font: bold, at: [-81.2, -18], align: center)
+  }
+  back_labels = cut(back_label_plan, depth: 0.4)
+  color back_labels.floor "#f4efe6"
+  frame bnc_0 = place(origin: [22, 75, -27], z: [0, 1, 0], x: [-1, 0, 0])
+  frame bnc_1 = place(origin: [42, 75, -27], z: [0, 1, 0], x: [-1, 0, 0])
+  frame phones_wall = place(origin: [-20, 72.5, -27], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(wedge.walls.near([0, 0, -38]), at: [0, 0])
+  frame base = place(origin: [0, 0, -40.02], z: [0, -0.13333, -1], x: [1, 0, 0])
+  frame deck = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat_0 = place(origin: [-97, 62, -17], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seat_1 = place(origin: [0, 62, -17], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seat_2 = place(origin: [97, 62, -17], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seat_3 = place(origin: [-97, -62, -17], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seat_4 = place(origin: [0, -62, -17], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_seat_5 = place(origin: [97, -62, -17], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_fl = place(origin: [-75, -60, -30], z: [0, -0.13333, -1], x: [1, 0, 0])
+  frame foot_fr = place(origin: [75, -60, -30], z: [0, -0.13333, -1], x: [1, 0, 0])
+  frame foot_bl = place(origin: [-75, 60, -46], z: [0, -0.13333, -1], x: [1, 0, 0])
+  frame foot_br = place(origin: [75, 60, -46], z: [0, -0.13333, -1], x: [1, 0, 0])
+}

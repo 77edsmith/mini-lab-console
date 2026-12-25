@@ -1,0 +1,13 @@
+partdown 2
+part "Test loop" {
+  material "Phosphor bronze" (density: 0.0088 g/mm3)
+  color "#d9dde3"
+  bought
+  designation "Wire loop test point, through-hole, with colored bead"
+  sketch bead_plan on xy { bead = circle(d: 3) }
+  bead = extrude(bead_plan, 1.6)
+  color bead "#f2b233"
+  // A probe tip or clip hooks on here
+  loop = tube(along: spline([[-1, 0, 1], [-1.5, 0, 3.4], [0, 0, 5], [1.5, 0, 3.4], [1, 0, 1]]), d: 0.7)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

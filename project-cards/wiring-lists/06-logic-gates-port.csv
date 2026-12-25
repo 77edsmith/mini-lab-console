@@ -1,0 +1,26 @@
+Connection,Joins these pins
++9V,JI1 pin 1
++9V,"JI1 pin 2, C1 pin 1, R1 pin 1, R2 pin 1, R3 pin 1, R4 pin 1, U1 pin 14, C2 pin 1, U2 pin 14, C3 pin 1, U3 pin 14, C4 pin 1, Q1 pin 1"
+GND,"C1 pin 2, U1 pin 7, C2 pin 2, U2 pin 7, U2 pin 8, U2 pin 9, U2 pin 12, U2 pin 13, C3 pin 2, U3 pin 5, U3 pin 6, U3 pin 7, U3 pin 8, U3 pin 9, U3 pin 12, U3 pin 13, C4 pin 2, C5 pin 2, R8 pin 2, R9 pin 2, R10 pin 2, R11 pin 2, R12 pin 2, R13 pin 2"
+BTN1,"R1 pin 2, U1 pin 1, U2 pin 1, U3 pin 1"
+BTN2,"R2 pin 2, U1 pin 2, U2 pin 2, U3 pin 2"
+BTN3,"R3 pin 2, U1 pin 5"
+BTN4,"R4 pin 2, U1 pin 8"
+S1,"U1 pin 3, D1 pin 2"
+S4,"U1 pin 4, U1 pin 9, U1 pin 12, D4 pin 2"
+QN,"U1 pin 6, U1 pin 10"
+S5,"U1 pin 11, R5 pin 1, R6 pin 1"
+RC,"U1 pin 13, C5 pin 1"
+S2,"U2 pin 3, U2 pin 5, U2 pin 6, D2 pin 2"
+S6,"U2 pin 4, D5 pin 2"
+S3,"U3 pin 3, D3 pin 2"
+PA1,R5 pin 2
+QB,"R6 pin 2, Q1 pin 2"
+QC,"Q1 pin 3, R7 pin 1"
+SPK+,R7 pin 2
+SPK-,R8 pin 1
+LK1,"D1 pin 1, R9 pin 1"
+LK2,"D2 pin 1, R10 pin 1"
+LK3,"D3 pin 1, R11 pin 1"
+LK4,"D4 pin 1, R12 pin 1"
+LK5,"D5 pin 1, R13 pin 1"

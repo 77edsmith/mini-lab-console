@@ -1,0 +1,16 @@
+Qty,Part,Type,Labels
+5,1k,"Resistor, 1/4 W",R1 R2 R5 R6 R9
+1,4.7k,"Resistor, 1/4 W",R3
+1,10k,"Resistor, 1/4 W",R4
+1,220 ohm,"Resistor, 1/4 W",R7
+1,Wire link (0 ohm),"Resistor, 1/4 W",R8
+2,NE555P,"Chip, 8-pin DIP + socket",U1 U2
+1,CD4017BE,"Chip, 16-pin DIP + socket",U3
+4,100nF,"Ceramic capacitor, 5 mm lead spacing",C2 C4 C6 C10
+2,10nF,"Ceramic capacitor, 5 mm lead spacing",C5 C7
+9,LED red 3mm,"LED, 3 mm",D1 D2 D3 D4 D5 D6 D7 D8 D9
+3,Pin header,Pin header 1x2,JI1 JP3 JP4
+2,Pin header,Pin header 1x3,JP1 JP2
+8,Test loop,"Test loop, Keystone 5005 or similar",S1 S2 S3 S4 S5 S6 GND +9V
+2,47uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C1 C8
+2,10uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C3 C9

@@ -1,0 +1,12 @@
+partdown 2
+part "Capacitor" {
+  material "Aluminum and electrolyte" (density: 0.0017 g/mm3)
+  color "#3f6fb5"
+  bought
+  designation "Electrolytic capacitor, 10 uF, 6.3 x 7 mm"
+  sketch plan on xy { can = circle(d: 6.3) }
+  can = extrude(plan, 7)
+  soft = fillet(edges(can.top, can.sides), 0.6)
+  color can.top "#d5d8dd"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,48 @@
+Qty,Part,Type,Labels
+2,5.1k,"Resistor, 1/4 W",R1 R2
+8,220 ohm,"Resistor, 1/4 W",R3 R4 R5 R6 R7 R8 R9 R10
+1,10k,"Resistor, 1/4 W",R11
+13,100k,"Resistor, 1/4 W",R12 R16 R18 R20 R22 R24 R26 R28 R30 R32 R36 R40 R44
+2,1.5k,"Resistor, 1/4 W",R13 R14
+12,1k,"Resistor, 1/4 W",R15 R17 R19 R21 R23 R25 R27 R29 R47 R51 R56 R57
+4,1M,"Resistor, 1/4 W",R31 R35 R39 R43
+4,3.3k,"Resistor, 1/4 W",R33 R37 R41 R45
+4,6.8k,"Resistor, 1/4 W",R34 R38 R42 R46
+2,220k,"Resistor, 1/4 W",R48 R52
+4,68k,"Resistor, 1/4 W",R49 R50 R53 R54
+1,100 ohm,"Resistor, 1/4 W",R55
+1,MCP6002-I/P,"Chip, 8-pin DIP + socket",U5
+2,CD4050BE,"Chip, 16-pin DIP + socket",U1 U2
+2,DG408DJ,"Chip, 16-pin DIP + socket",U3 U4
+8,100nF,"Ceramic capacitor, 5 mm lead spacing",C1 C6 C7 C8 C9 C10 C11 C12
+8,LED red 3mm,"LED, 3 mm",LED1 LED2 LED3 LED4 LED5 LED6 LED7 LED8
+3,Pin header or wires,Pin header 1x2,BNC1 BNC2 LS1
+1,Pin header,Pin header 1x3,J7
+1,Pin header,Pin header 1x4,J8
+3,10uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C2 C3 C4
+2,1uF 50V,"Electrolytic capacitor, up to 6.3 mm wide",C13 C14
+2,100uF 16V,"Electrolytic capacitor, up to 8 mm wide",C5 C15
+1,"Card slot, EDAC 395-050-520-202",,J1
+1,Raspberry Pi Pico 2 W,,A1
+1,"USB-C socket, GCT USB4085-GF-A, through-hole",,J9
+1,"HDMI socket, Amphenol 10029449-001RLF",,J10
+3,Resettable fuse 100mA 30V,,F4 F2 F3
+1,Resettable fuse 500mA 16V,,F1
+1,"Power switch, latching push-push, C&K PVA2 EE H1",,SW5
+1,"IPP80P03P4L-04 P-channel MOSFET, TO-220, laid flat","Transistor, laid flat",Q1
+1,"XP Power IA0509S, 5V to +9V and -9V",,PS1
+1,INA219 current sensor module,,M1
+2,"Current socket, blue",,TPI1 TPI2
+2,"2 mm test socket, black",,TPS1 TPS2
+1,"2 mm test socket, red +5V",,TPS3
+1,"2 mm test socket, red +9V",,TPS4
+1,"2 mm test socket, red -9V",,TPS5
+1,"1M x8 bussed network, 9 pin",,RN1
+1,"1k x8 bussed network, 9 pin",,RN2
+8,"2 mm test socket, yellow",,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8
+4,Push button 12x12x7.3mm,,SW1 SW2 SW3 SW4
+2,"Potentiometer 100k linear, Alps RK09K",,RVA RVB
+2,"Potentiometer 10k linear, Alps RK09K",,RVC RVD
+4,"3.5 mm jack, PJ-320E through-hole",,J2 J3 J4 J5
+1,"2.42 inch OLED, 128x64, SSD1309, SPI, 7 pin",,DS1
+1,Probe header 2x8,,J6

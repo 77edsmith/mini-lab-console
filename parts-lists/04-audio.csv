@@ -1,0 +1,21 @@
+Qty,Part,Type,Labels
+5,10k,"Resistor, 1/4 W",R1 R4 R6 R7 R8
+1,1M,"Resistor, 1/4 W",R2
+2,4.7k,"Resistor, 1/4 W",R3 R10
+1,68k,"Resistor, 1/4 W",R5
+2,100k,"Resistor, 1/4 W",R9 R11
+1,10 ohm,"Resistor, 1/4 W",R12
+1,Wire link (0 ohm),"Resistor, 1/4 W",R13
+1,LM386N-1,"Chip, 8-pin DIP + socket",U2
+1,NE556N,"Chip, 14-pin DIP + socket",U1
+2,100nF,"Ceramic capacitor, 5 mm lead spacing",C5 C10
+2,10nF,"Ceramic capacitor, 5 mm lead spacing",C7 C8
+1,47nF,"Ceramic capacitor, 5 mm lead spacing",C13
+1,2N3904,TO-92 part,Q1
+7,Pin header,Pin header 1x2,JI1 JI2 JP1 JP2 JP3 JP4 JP5
+7,Test loop,"Test loop, Keystone 5005 or similar",S1 S2 S3 S4 GND +9V +5V
+2,47uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C1 C2
+3,1uF 50V,"Electrolytic capacitor, up to 6.3 mm wide",C3 C4 C9
+3,10uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C6 C11 C12
+1,220uF 16V,"Electrolytic capacitor, up to 8 mm wide",C14
+1,Electret microphone,,MK1

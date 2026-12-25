@@ -1,0 +1,11 @@
+partdown 2
+part "Nylon spacer" {
+  material "Nylon" (density: 0.00115 g/mm3)
+  color "#f3efe4"
+  bought
+  param length: length = 25 in 1..30 "Length"
+  designation "Nylon spacer, 6 mm wide, {length} mm long, for M3"
+  sketch plan on xy { ring = circle(d: 6) - circle(d: 3.2) }
+  body = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

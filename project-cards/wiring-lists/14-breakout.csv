@@ -1,0 +1,8 @@
+Connection,Joins these pins
++9V,JI1 pin 1
++9V,"JI1 pin 2, C1 pin 1"
+GND,"C1 pin 2, C2 pin 2, C3 pin 1"
++5V,JI2 pin 1
++5V,"JI2 pin 2, C2 pin 1"
+-9V,JI3 pin 1
+-9V,"JI3 pin 2, C3 pin 2"

@@ -1,0 +1,15 @@
+Quantity,Part,Marked on the board,"Price each, USD","Total, USD",Price type,Supplier
+1,Pin header 1x2 + jumper cap,JI1,0.06,0.06,Estimate,Tayda Electronics
+1,"Electrolytic capacitor, 47uF 25V",C1,0.07,0.07,Estimate,Tayda Electronics
+1,Thermistor 10k NTC,TH1,0.30,0.30,Estimate,Tayda Electronics
+7,"Resistor 1/4 W, 10k ohm","R1, R2, R3, R4, R7, R9, R10",0.02,0.14,Estimate,Tayda Electronics
+1,LM393P,U1,0.35,0.35,Estimate,Tayda Electronics
+1,"IC socket, 8 pin",U1,0.03,0.03,Published price,Tayda Electronics
+1,"Ceramic capacitor, 100nF",C2,0.05,0.05,Estimate,Tayda Electronics
+4,"Resistor 1/4 W, 1k ohm","R5, R6, R8, R12",0.02,0.08,Estimate,Tayda Electronics
+4,LED red 3mm,"D1, D2, D3, D4",0.04,0.16,Estimate,Tayda Electronics
+1,A3144 Hall switch,U2,0.70,0.70,Estimate,Tayda Electronics
+1,"Screw terminal, 2 way, 5.08 mm",J1,0.35,0.35,Estimate,Tayda Electronics
+1,"Resistor 1/4 W, 1M ohm",R11,0.02,0.02,Estimate,Tayda Electronics
+2,2N3904,"Q1, Q2",0.05,0.10,Estimate,Tayda Electronics
+1,"Female socket strip, double row 2x24, 2.54 mm",J9,1.50,1.50,Estimate,DigiKey

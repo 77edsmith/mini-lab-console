@@ -1,0 +1,11 @@
+partdown 2
+part "Threaded insert" {
+  material "360 brass"
+  color "#cfa84a"
+  bought
+  designation "Heat-set insert M3 x 5.7, 4.6 mm outside"
+  param length: length = 5.7 in 3..6 "Length"
+  sketch plan on xy { ring = circle(d: 4.2) - circle(d: 3) }
+  body = extrude(plan, length, down: true)
+  frame rim = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

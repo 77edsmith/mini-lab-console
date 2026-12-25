@@ -1,0 +1,12 @@
+partdown 2
+part "Current jumper" {
+  material "PBT" (density: 0.0014 g/mm3)
+  color "#3f8fc0"
+  bought
+  designation "2-pin header 2.54 mm with shorting jumper"
+  sketch plan on xy { base = rect(5, 2.5) }
+  base = extrude(plan, 2.5)
+  sketch cap_plan on xy(2) { cap = rect(5, 2.4, corner: 0.4) }
+  cap = extrude(cap_plan, 6)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Push switch" {
+  material "Mixed metal and plastic" (density: 0.0018 g/mm3)
+  color "#8d9099"
+  bought
+  designation "Tactile switch 12 x 12 x 7.3 mm, square plunger"
+  sketch plan on xy { body = rect(12, 12, corner: 0.6) }
+  body = extrude(plan, 3.6)
+  sketch plunger_plan on body.top { plunger = rect(3.8, 3.8) }
+  plunger = extrude(plunger_plan, 3.7)
+  color plunger "#f4efe6"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap_seat = place(origin: [0, 0, 4.4], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,75 @@
+partdown 2
+part "Main board" {
+  // The order files carry the four copper layers and pin holes; this shows the outline and where parts sit
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#5b2a91"
+  made by "PCB fabrication"
+
+  param width: length = 211 in 190..250 "Width"
+  param depth: length = 141 in 130..170 "Depth"
+  param thick: length = 1.6 in 1.2..2 "Board thickness"
+
+  sketch plan on xy(-11) { outline = rect(width, depth, corner: 9) }
+  board = extrude(plan, thick, down: true)
+  // The case screws clamp the board through these
+  mounts = hole(board.start, at: [[-97, 62], [0, 62], [97, 62], [-97, -62], [0, -62], [97, -62]], d: 3.4)
+  // Bare gold rings around the mounts
+  sketch ring_plan on xy(-11) { rings = repeat(circle(d: 7) - circle(d: 3.6), at: [[-97, 62], [97, 62], [-97, -62], [97, -62]]) }
+  rings = extrude(ring_plan, 0.03)
+  color rings "#d8b45a"
+  // USB-C and HDMI sockets on the back edge, soldered to the top side
+  sketch usbc_plan on xy(-11) { usbc = rect(8.95, 9.2, center: [32, 68.4], corner: 0.4) }
+  usbc = extrude(usbc_plan, 3.2)
+  color usbc "#c3c7cd"
+  sketch hdmi_plan on xy(-11) { hdmi = rect(15, 9, center: [81.2, 67.8], corner: 0.4) }
+  hdmi = extrude(hdmi_plan, 6)
+  color hdmi "#b4b9c0"
+
+  frame deck = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame connector_seat = place(origin: [-30, 38, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame screen_seat = place(origin: [-68, 3, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame pot_a = place(origin: [-82, -42, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame pot_b = place(origin: [-46, -42, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame pot_c = place(origin: [-10, -42, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame pot_d = place(origin: [26, -42, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_a = place(origin: [64, -32, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_b = place(origin: [85, -32, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_c = place(origin: [64, -54, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_d = place(origin: [85, -54, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame header_seat = place(origin: [65, -5, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame power_seat = place(origin: [85, 2, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame pico_seat = place(origin: [60, 45, -11], z: [0, 0, 1], x: [1, 0, 0])
+  // The chips hang underneath
+  frame chip_1 = place(origin: [-2.54, 12.07, -12.6], z: [0, 0, -1], x: [1, 0, 0])
+  frame chip_2 = place(origin: [29.84, 12.7, -12.6], z: [0, 0, -1], x: [1, 0, 0])
+  frame chip_3 = place(origin: [42.55, 37.46, -12.6], z: [0, 0, -1], x: [0, -1, 0])
+  frame chip_4 = place(origin: [26.04, 35.56, -12.6], z: [0, 0, -1], x: [-1, 0, 0])
+  frame chip_5 = place(origin: [77.47, 45.09, -12.6], z: [0, 0, -1], x: [1, 0, 0])
+  frame led_0 = place(origin: [-20, 4, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame signal_0 = place(origin: [-20, -8, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_1 = place(origin: [-10, 4, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame signal_1 = place(origin: [-10, -8, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_2 = place(origin: [0, 4, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame signal_2 = place(origin: [0, -8, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_3 = place(origin: [10, 4, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame signal_3 = place(origin: [10, -8, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_4 = place(origin: [20, 4, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame signal_4 = place(origin: [20, -8, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_5 = place(origin: [30, 4, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame signal_5 = place(origin: [30, -8, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_6 = place(origin: [40, 4, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame signal_6 = place(origin: [40, -8, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_7 = place(origin: [50, 4, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame signal_7 = place(origin: [50, -8, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame ground_0 = place(origin: [-20, -19, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame ground_1 = place(origin: [-10, -19, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply_0 = place(origin: [0, -19, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply_1 = place(origin: [10, -19, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply_2 = place(origin: [20, -19, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame current_0 = place(origin: [40, -19, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame current_1 = place(origin: [50, -19, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame jack_0 = place(origin: [105.5, 10, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame jack_1 = place(origin: [105.5, 22, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame jack_2 = place(origin: [105.5, 34, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame jack_3 = place(origin: [105.5, 46, -11], z: [0, 0, 1], x: [1, 0, 0])
+}

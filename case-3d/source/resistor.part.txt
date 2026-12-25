@@ -1,0 +1,21 @@
+partdown 2
+part "Resistor" {
+  material "Ceramic" (density: 0.0025 g/mm3)
+  color "#d9bd8b"
+  bought
+  designation "Resistor, 1/4 W, 330 ohm"
+  sketch lead_plan on xz { leads = rect(0.6, 0.6, center: [0, 1.25]) }
+  lead = extrude(lead_plan, 10, both: true)
+  sketch leg_plan on xy { legs = repeat(rect(0.6, 0.6), at: [[0, -4.7], [0, 4.7]]) }
+  legs = extrude(leg_plan, 1.5)
+  color lead + legs "#c9ccd2"
+  sketch body_plan on xz { body = circle(d: 2.4, center: [0, 1.25]) }
+  body = extrude(body_plan, 6.3, both: true)
+  sketch band_plan on xz(-2) { bands = circle(d: 2.5, center: [0, 1.25]) }
+  band_a = extrude(band_plan, 0.7)
+  color band_a "#e07b2f"
+  sketch band_plan_b on xz(-0.6) { bands = circle(d: 2.5, center: [0, 1.25]) }
+  band_b = extrude(band_plan_b, 0.7)
+  color band_b "#7a4a2a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

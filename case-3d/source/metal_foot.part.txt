@@ -1,0 +1,11 @@
+partdown 2
+part "Tall back foot" {
+  material "Rubber" (density: 0.0011 g/mm3)
+  color "#55505e"
+  bought
+  designation "Rubber foot, 20 mm high, 25 mm wide, with M4 screw and nut"
+  sketch plan on xy { disc = circle(d: 25) }
+  body = extrude(plan, 20)
+  soft = chamfer(edges(body.top, body.sides), 1)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

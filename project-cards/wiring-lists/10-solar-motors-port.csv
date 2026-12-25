@@ -1,0 +1,20 @@
+Connection,Joins these pins
++5V,JI2 pin 1
++5V,"JI2 pin 2, C1 pin 1, U1 pin 4, U1 pin 8, C2 pin 1, J1 pin 1, D3 pin 1, C5 pin 1, Q2 pin 1, R4 pin 1"
+GND,"C1 pin 2, U1 pin 1, C2 pin 2, C3 pin 2, C4 pin 2, R2 pin 2, Q1 pin 3, C5 pin 2, D4 pin 2, K1 pin 5, J3 pin 2, R5 pin 2"
+T,"U1 pin 2, U1 pin 6, C3 pin 1, D1 pin 1, D2 pin 2"
+S1,"U1 pin 3, R1 pin 1"
+CV,"U1 pin 5, C4 pin 1"
+PA1,D1 pin 2
+PA3,D2 pin 1
+G,"R1 pin 2, R2 pin 1, Q1 pin 1"
+S2,"Q1 pin 2, J1 pin 2, D3 pin 2"
+RB,"Q2 pin 2, R3 pin 1, R4 pin 2"
+S3,"Q2 pin 3, D4 pin 1, K1 pin 2"
+BTN1,R3 pin 2
+KC,"K1 pin 1, J2 pin 1"
+KNO,"K1 pin 3, J2 pin 2"
+KNC,"K1 pin 4, J2 pin 3"
+S4,"J3 pin 1, D5 pin 2"
+S5,"D5 pin 1, J4 pin 1"
+S6,"J4 pin 2, R5 pin 1"

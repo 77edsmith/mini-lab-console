@@ -1,0 +1,15 @@
+partdown 2
+part "Rotary control" {
+  // rough: generic 9 mm potentiometer
+  material "Mixed metal and plastic" (density: 0.003 g/mm3)
+  color "#aab0b8"
+  bought
+  designation "Potentiometer, 9 mm vertical, 10 k linear, 6 mm shaft, 20 mm high"
+  param shaft_top: length = 20 in 15..25 "Shaft height above the board"
+  sketch plan on xy { body = rect(10, 11.5, corner: 0.6) }
+  body = extrude(plan, 6.8)
+  sketch shaft_plan on body.top { shaft = circle(d: 6) }
+  shaft = extrude(shaft_plan, shaft_top - 6.8)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame knob_seat = place(origin: [0, 0, 12.2], z: [0, 0, 1], x: [1, 0, 0])
+}

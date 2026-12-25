@@ -1,0 +1,39 @@
+partdown 2
+part "Card guide" {
+  material "PETG"
+  color "#4b3a72"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param card_w: length = 100 in 80..130 "Card width"
+  param gap: length = 0.4 in 0.2..0.8 "Extra room around the card"
+  param post_h: length = 28 in 15..40 "Post height"
+
+  param base_d: length = 24 in 18..26 "Base depth"
+
+  // A collar frames the connector on the deck
+  sketch plan on xy { outline = rect(card_w + 16, base_d, corner: 5) }
+  base = extrude(plan, 5.5)
+  // End posts take the side loads, so the connector does not
+  sketch post_plan on xy(5) {
+    posts = rect(8.4, base_d - 6, center: [-card_w / 2 - 2.8, 0], corner: 2.5) + rect(8.4, base_d - 6, center: [card_w / 2 + 2.8, 0], corner: 2.5)
+  }
+  posts = extrude(post_plan, post_h - 5)
+  soft = chamfer(edges(base.top, base.sides), 1.2)
+  // The connector passes up through here
+  sketch opening_plan on base.bottom { opening = rect(77, 10, corner: 1) }
+  opening = cut(opening_plan)
+  // Grooves steer the card's edges down into the connector
+  sketch groove_plan on xz { groove = polygon([[-card_w / 2 - gap, 5.5], [card_w / 2 + gap, 5.5], [card_w / 2 + gap, 60], [-card_w / 2 - gap, 60]]) }
+  groove = cut(groove_plan, depth: 0.8 + gap / 2)
+  groove_back = mirror(groove, across: xz)
+  // A funnel at the top makes the card easy to start
+  sketch funnel_plan on yz { funnel = polygon([[-1, post_h - 3], [1, post_h - 3], [3.2, post_h + 0.1], [-3.2, post_h + 0.1]]) }
+  funnel = cut(funnel_plan)
+  // Pilot holes for the two screws from inside the case
+  pilots = hole(base.bottom, at: [[-card_w / 2 - 3.8, 0], [card_w / 2 + 3.8, 0]], d: 2.1, depth: 12)
+
+  frame print_bed = place(base.bottom, at: [0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame card_seat = place(origin: [0, 0, 6], z: [0, 0, 1], x: [1, 0, 0])
+}

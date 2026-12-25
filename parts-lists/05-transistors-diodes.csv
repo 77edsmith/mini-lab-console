@@ -1,0 +1,18 @@
+Qty,Part,Type,Labels
+2,10k,"Resistor, 1/4 W",R1 R13
+2,100k,"Resistor, 1/4 W",R2 R14
+7,1k,"Resistor, 1/4 W",R3 R4 R5 R10 R11 R12 R16
+2,47k,"Resistor, 1/4 W",R6 R7
+1,1M,"Resistor, 1/4 W",R8
+1,100 ohm,"Resistor, 1/4 W",R9
+1,4.7k,"Resistor, 1/4 W",R15
+1,1N4733A 5.1V zener,Diode,D6
+5,LED red 3mm,"LED, 3 mm",D1 D2 D3 D4 D5
+2,2N3906,TO-92 part,Q1 Q6
+2,2N3904,TO-92 part,Q2 Q3
+1,2N7000,TO-92 part,Q4
+1,2N5060 SCR,TO-92 part,Q5
+1,Pin header,Pin header 1x2,JI1
+8,Test loop,"Test loop, Keystone 5005 or similar",S1 S2 S3 S4 S5 S6 GND +9V
+1,47uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C1
+3,10uF 25V,"Electrolytic capacitor, up to 6.3 mm wide",C2 C3 C4
