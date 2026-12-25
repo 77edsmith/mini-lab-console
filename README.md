@@ -54,6 +54,12 @@ The two case halves need a bed of about 230 x 160 mm. Test one knob and one butt
 
 ![Card backs](images/card-backs.png)
 
+## Version with a Linux computer inside
+
+`linux-computer` holds a deeper case bottom, a scope program and a guide for putting an Olimex A64-OLinuXino inside the console. The console board does not change. Untested.
+
+![Console with Linux](images/console-linux.png)
+
 ## Book project cards
 
 `project-cards` holds 24 smaller cards. Cards 101 to 1101 are circuits adapted from Forrest M. Mims III's notebooks, credited by book and page on the card. Cards 01 to 12 are the topic cards made smaller. Card 14 is a plain breakout card. Every one has a 2x24 breakout port for wiring it to a breadboard. These are untested too. See the guide in that folder.
