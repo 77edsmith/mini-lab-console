@@ -1,0 +1,48 @@
+partdown 2
+part "Linux computer board" {
+  // Outline, holes and sockets from Olimex's open board files, revision H. Heights are typical, so measure yours
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#7a2230"
+  bought
+  designation "Olimex A64-OLinuXino-1Ge16GW Linux computer"
+  sketch plan on xy(0) { outline = rect(90.25, 62.75, center: [45.13, 31.38], corner: 1.5) }
+  board = extrude(plan, 1.6, down: true)
+  mounts = hole(board.start, at: [[14.6, 3.55], [13.1, 59.25], [72.9, 3.55], [71.4, 59.25]], d: 3.3)
+  sketch hdmi_plan on xy(0) { hdmi = rect(12.50, 15.20, center: [3.65, 53.65]) }
+  hdmi = extrude(hdmi_plan, 6)
+  color hdmi "#b4b9c0"
+  sketch usb_plan on xy(0) { usb = rect(20.00, 7.20, center: [6.00, 34.55]) }
+  usb = extrude(usb_plan, 14.6)
+  color usb "#c3c7cd"
+  sketch phones_plan on xy(0) { phones = rect(15.20, 9.90, center: [3.60, 21.90]) }
+  phones = extrude(phones_plan, 5)
+  color phones "#2b2b33"
+  sketch mic_plan on xy(0) { mic = rect(15.20, 9.90, center: [3.60, 7.40]) }
+  mic = extrude(mic_plan, 5)
+  color mic "#2b2b33"
+  sketch lan_plan on xy(0) { lan = rect(21.80, 17.00, center: [84.30, 27.25]) }
+  lan = extrude(lan_plan, 13.5)
+  color lan "#c3c7cd"
+  sketch dc_plan on xy(0) { dc = rect(13.80, 9.20, center: [89.10, 4.95]) }
+  dc = extrude(dc_plan, 11)
+  color dc "#2b2b33"
+  sketch otg_plan on xy(0) { otg = rect(7.30, 8.40, center: [87.65, 42.95]) }
+  otg = extrude(otg_plan, 2.8)
+  color otg "#c3c7cd"
+  sketch cpu_plan on xy(0) { cpu = rect(16.70, 16.80, center: [44.85, 27.75]) }
+  cpu = extrude(cpu_plan, 1.4)
+  color cpu "#23232a"
+  sketch sink_plan on xy(0) { sink = rect(14.00, 14.00, center: [44.80, 27.75]) }
+  sink = extrude(sink_plan, 7.4)
+  color sink "#a9afb8"
+  sketch mem1_plan on xy(0) { mem1 = rect(13.5, 11.0, center: [29.2, 13.3]) }
+  mem1 = extrude(mem1_plan, 1.2)
+  color mem1 "#23232a"
+  sketch mem2_plan on xy(0) { mem2 = rect(14.20, 11.90, center: [27.40, 27.40]) }
+  mem2 = extrude(mem2_plan, 1.2)
+  color mem2 "#23232a"
+  sketch gpio_plan on xy(0) { gpio = rect(51.10, 5.00, center: [42.35, 59.85]) }
+  gpio = extrude(gpio_plan, 8.5)
+  color gpio "#2b2b33"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

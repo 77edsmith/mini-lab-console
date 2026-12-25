@@ -1,0 +1,13 @@
+Part,Supplier,"Price, USD",Price type
+"Olimex A64-OLinuXino-1Ge16GW: 1 GB memory, 16 GB storage, Wi-Fi",Mouser,76.7,Published price
+"5 V, 4 A power supply, 5.5 x 2.1 mm plug, center positive",Amazon or similar,12,Estimate
+"Power socket, 5.5 x 2.1 mm, panel mount, 11 mm hole",Tayda Electronics,2,Estimate
+Short lead with a 5.5 x 2.1 mm plug,Amazon or similar,3,Estimate
+Inline fuse holder and 1 A fuse,Amazon or similar,3,Estimate
+Micro-USB OTG adapter (micro-USB plug to USB-A socket),Amazon or similar,5,Estimate
+"USB-A to USB-C data cable, about 30 cm",Amazon or similar,5,Estimate
+"Stick-on heat sink, 14 x 14 x 6 mm",Amazon or similar,2,Estimate
+Four M3 x 6 screws and four 4 mm rubber feet,Amazon or similar,1,Estimate
+Wireless keyboard and mouse that share one USB receiver,Amazon or similar,20,Estimate
+"Deeper case tray, extra printing cost",3D print service,5,Estimate
+Total,,134.70,

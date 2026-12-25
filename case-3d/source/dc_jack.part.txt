@@ -1,0 +1,12 @@
+partdown 2
+part "Power socket" {
+  material "ABS"
+  color "#2b2b33"
+  bought
+  designation "DC power socket, 5.5 x 2.1 mm, panel mount, 11 mm hole"
+  sketch flange_plan on xy { flange = circle(d: 14) - circle(d: 6) }
+  flange = extrude(flange_plan, 1.8)
+  sketch neck_plan on xy { neck = circle(d: 10.8) - circle(d: 6) }
+  neck = extrude(neck_plan, 12, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

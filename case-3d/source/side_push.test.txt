@@ -1,0 +1,76 @@
+{
+ "title": "Side push on card",
+ "format": "3.156",
+ "target": 2,
+ "body": "card_guide",
+ "inputs": [
+  "20 * (card.height + 12 - 5.5) / (card_guide.post_h - 5.5) / 2",
+  "card.width",
+  "card_guide.base_d"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1w4pr3z2166136261;axis=z;parts=2hyzw,4,0 33ng9,4,0 39gum,7,0 5mfhh,2,0 7n5jg,1,1 858bz,4,0 9ahhx,3,0 apna0,8,0 cie9w,4,0 czyni,10,2 dojvr,1,0 dpdcb,1,0 hfacl,2,0 imubr,1,0 kqtjr,1,0 kstma,7,5 ll2kt,1,0 mt6i5,2,0 ojlhd,1,0 ppdsu,1,1 qusya,1,0 rrmd8,4,0 rvfg0,1,0 syq3g,1,0 uw9sp,2,0 uxot7,1,1 vujc9,8,0 wi3sj,6,0 wxsy1,3,0 xid74,1,0 xpvct,2,0 y568m,2,1 yk7b0,4,0 yvlsk,1,0;7n5jg:contact=-58,58,-58,58 -12,12,-12,12 0,28,0,0;czyni:contact=-58,58,-56,51.6,-51.5,56.1 -12,12,-2.2,-2.2,2.2,2.2 0,28,0,0,7.5,7.5;kstma:contact=-58,58,-37.9,-1.9,18.1,31.1,38.1,-34.1,1.9,21.9,34.9,41.9 -12,12,-6.1,-6.1,-6.1,-6.1,-6.1,-0.8,-0.8,-0.8,-0.8,-0.8 0,28,14.5,23.5,23.5,27.5,28,17.5,26.5,26.5,28,28;ppdsu:contact=-58,58,-50,50 -12,12,-0.8,0.8 0,28,0,28;uxot7:contact=-58,58,-37.5,37.5 -12,12,-4.5,4.5 0,28,0,4.5;y568m:contact=-58,58,-46.1,-39.8 -12,12,-7.8,-0.8 0,28,26.8,28;czyni:material=304 stainless;7n5jg:material=PETG;20 * (card.height + 12 - 5.5) / (card_guide.post_h - 5.5) / 2=34.88889;card.width=100;card_guide.base_d=24;ppdsu:layout=8200,0,0,0,37,116,24,28;#=1wyszag",
+  "touches": "0=0.71;0:czyni=0.71;1=1;1:7n5jg=1;2=1;2:ppdsu=1;3=1;3:ppdsu=1;4=1;4:ppdsu=1;5=1;5:ppdsu=1",
+  "strength": "formed=",
+  "answer": "source=d1w4pr3z2166136261;axis=z;solid=93177255;strength=904678600;up=[0,0.132,0.991];asked=2347548182;seconds=12",
+  "edges": "1t87m0g=x -48.8~-48.8 -50.4~-47 middle min:-50.4 max:-47,y 1~1 1~1 near min:1 min:1,z 25~25 5.5~25 near max:25 max:25;19cx6va=x 48.8~48.8 47~50.4 middle max:50.4 min:47,y 1~1 1~1 near min:1 min:1,z 25~25 5.5~25 near max:25 max:25;1gdpbh8=x -48.8~-48.8 -50.4~-47 middle min:-50.4 max:-47,y -1~-1 -1~-1 near min:-1 min:-1,z 8~8 5.5~25 near min:5.5 max:25;17b67ek=x 48.8~48.8 47~50.4 middle max:50.4 min:47,y -1~-1 -1~-1 near min:-1 min:-1,z 8~8 5.5~25 near min:5.5 max:25"
+ },
+ "partBox": [
+  [-58,-12,0],
+  [58,12,28]
+ ],
+ "partUp": [0,0.132,0.991],
+ "down": [0,-0.1322,-0.9912],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Screws",
+   "faces": [
+    "pilots hole [0,0,1] from [-54.85,-1.05,0] to [-52.75,1.05,12] 0t7z-m3x4-314-83k9-@6dmy",
+    "pilots hole [0,0,1] from [52.75,-1.05,0] to [54.85,1.05,12] 0t7z-s0yb-314-qfva-@99ep"
+   ]
+  },
+  {
+   "name": "Deck",
+   "faces": [
+    "base flat [0,0,-1] from [-58,-12,0] to [58,12,0] 0t7z-lpm3-71-@5bdm"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Card top left",
+   "faces": [
+    "groove flat [0,-1,0] from [-50.4,1,5.5] to [-48.6,1,25] 0t7z-m3x4-100-ew2h-@f7zn"
+   ],
+   "spot": [-49.55,1,25],
+   "newtons": [0,35,0]
+  },
+  {
+   "name": "Card top right",
+   "faces": [
+    "groove flat [0,-1,0] from [48.6,1,5.5] to [50.4,1,25] 0t7z-s0yb-100-1hym-@f7zn"
+   ],
+   "spot": [49.55,1,25],
+   "newtons": [0,35,0]
+  },
+  {
+   "name": "Card heel left",
+   "faces": [
+    "groove_back flat [0,1,0] from [-50.4,-1,5.5] to [-48.6,-1,25] 0t7z-m3x4-100-8siw-@yewp"
+   ],
+   "spot": [-49.55,-1,8],
+   "newtons": [0,-25,0]
+  },
+  {
+   "name": "Card heel right",
+   "faces": [
+    "groove_back flat [0,1,0] from [48.6,-1,5.5] to [50.4,-1,25] 0t7z-s0yb-100-h3mh-@yewp"
+   ],
+   "spot": [49.55,-1,8],
+   "newtons": [0,-25,0]
+  }
+ ]
+}

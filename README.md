@@ -1,6 +1,6 @@
 # Mini Lab Console
 
-A desktop electronics learning console with 13 plug-in project cards. Cards cover 555 timers, op amps, filters, audio, transistors, logic, counters, light and infrared, sensors, solar and motors, AM radio, Arduino, and a blank card for your own circuits.
+A desktop electronics learning console with 13 plug-in topic cards, plus 11 smaller cards built from book circuits. Cards cover 555 timers, op amps, filters, audio, transistors, logic, counters, light and infrared, sensors, solar and motors, AM radio, Arduino, and a blank card for your own circuits.
 
 ![Console with a card plugged in](images/console-printed.png)
 
@@ -59,6 +59,16 @@ The two case halves need a bed of about 230 x 160 mm. Test one knob and one butt
 `linux-computer` holds a deeper case bottom, a scope program and a guide for putting an Olimex A64-OLinuXino inside the console. The console board does not change. Untested.
 
 ![Console with Linux](images/console-linux.png)
+
+## More in this repository
+
+| Folder | What it holds |
+|---|---|
+| `project-cards` | 24 small cards with breakout ports: order files, parts and wiring lists, guide |
+| `linux-computer` | The version with a Linux computer inside |
+| `docs` | Build guide, overview and costs |
+| `media` | Commercial and theme music |
+| `tools` | The scripts that draw the boards, run the simulations and make the guides. They need KiCad 7, freerouting and ngspice, and some paths point to the computer they were written on |
 
 ## Book project cards
 

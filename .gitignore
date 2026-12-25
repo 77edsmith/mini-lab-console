@@ -1,3 +1,2 @@
-.DS_Store
-*.kicad_prl
 __pycache__/
+*.pyc
