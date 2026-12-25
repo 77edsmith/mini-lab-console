@@ -28,6 +28,7 @@ It runs on a Raspberry Pi Pico 2 W.
 | `firmware` | CircuitPython code for the screens |
 | `case-3d/stl` | Printable case parts, in millimeters |
 | `case-3d/source` | Editable 3D source text |
+| `project-cards` | Book project cards: gerbers, KiCad files, parts lists and guide |
 | `aluminum-parts` | Optional metal case and card top, as STEP files |
 | `images` | Pictures of the boards and case |
 
@@ -52,6 +53,12 @@ The two case halves need a bed of about 230 x 160 mm. Test one knob and one butt
 ![Card fronts](images/card-fronts.png)
 
 ![Card backs](images/card-backs.png)
+
+## Book project cards
+
+`project-cards` holds 11 smaller cards. Each is one circuit adapted from Forrest M. Mims III's notebooks, credited by book and page on the card, plus card 14, a plain breakout card. Every one has a 2x24 breakout port for wiring it to a breadboard. These are untested too. See the guide in that folder.
+
+![Project cards](images/project-cards.png)
 
 ## License
 

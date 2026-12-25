@@ -1,0 +1,12 @@
+Quantity,Part,Marked on the board
+2,Pin header 1x2 + jumper cap,"JI1, JI3"
+2,"Electrolytic capacitor, 47uF 25V","C1, C2"
+2,Thermistor 10k NTC,"TH1, TH2"
+1,"Resistor 1/4 W, 4.7k ohm",R1
+2,"Resistor 1/4 W, 1k ohm","R2, R4"
+2,LM741CN,"U1, U2"
+2,"IC socket, 8 pin","U1, U2"
+3,"Ceramic capacitor, 100nF","C3, C4, C5"
+1,"Resistor 1/4 W, 10k ohm",R3
+1,LED red 3mm,D1
+1,"Female socket strip, double row 2x24, 2.54 mm",J9

@@ -16,7 +16,7 @@ part "Card guide" {
   base = extrude(plan, 5.5)
   // End posts take the side loads, so the connector does not
   sketch post_plan on xy(5) {
-    posts = rect(10, base_d - 6, center: [-card_w / 2 - 2, 0], corner: 2.5) + rect(10, base_d - 6, center: [card_w / 2 + 2, 0], corner: 2.5)
+    posts = rect(8.4, base_d - 6, center: [-card_w / 2 - 2.8, 0], corner: 2.5) + rect(8.4, base_d - 6, center: [card_w / 2 + 2.8, 0], corner: 2.5)
   }
   posts = extrude(post_plan, post_h - 5)
   soft = chamfer(edges(base.top, base.sides), 1.2)

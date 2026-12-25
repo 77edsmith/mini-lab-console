@@ -1,0 +1,4 @@
+Quantity,Part,Marked on the board
+3,Pin header 1x2 + jumper cap,"JI1, JI2, JI3"
+3,"Electrolytic capacitor, 47uF 25V","C1, C2, C3"
+1,"Female socket strip, double row 2x24, 2.54 mm",J9

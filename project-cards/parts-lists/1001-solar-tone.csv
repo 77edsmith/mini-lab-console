@@ -1,0 +1,16 @@
+Quantity,Part,Marked on the board
+1,Pin header 1x2 + jumper cap,JI1
+2,"Electrolytic capacitor, 47uF 25V","C1, C2"
+1,"Screw terminal, 2 way, 5.08 mm",J1
+1,"Resistor 1/4 W, 4.7k ohm",R1
+1,"Resistor 1/4 W, 22k ohm",R2
+1,"Resistor 1/4 W, 10k ohm",R3
+1,LM741CN,U1
+2,"IC socket, 8 pin","U1, U2"
+3,"Ceramic capacitor, 100nF","C3, C4, C5"
+1,NE555P,U2
+2,"Resistor 1/4 W, 1k ohm","R4, R5"
+1,"Electrolytic capacitor, 10uF 25V",C6
+1,"Resistor 1/4 W, 220 ohm",R6
+1,"Resistor 1/4 W, 0 ohm",R7
+1,"Female socket strip, double row 2x24, 2.54 mm",J9
