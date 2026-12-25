@@ -179,6 +179,7 @@ c.notes=['The 9 V supplies give only about 56 mA each. Do not short a supply.']
 import copy
 for o in B[:12]:
     c=copy.deepcopy(o); c.key=o.key+'-port'; c.book=''; c.changes=[]; c.flow=[]; c.topic=True; P.append(c)
+    if c.num==12: c.notes=list(c.notes)+['To program the Arduino, lift it out of its sockets first. A tall capacitor sits close to its USB socket.']
 # how each card works as a building block in a bigger circuit
 IO={101:('+9V',['S4 is the stepped tone. S1 is a steady stream of pulses.'],[]),
 201:('+9V, -9V and +5V',['S3 is the drum sound before the volume knob.'],['With STRIKE on 2-3, touch B1 to GND to strike the drum.']),
